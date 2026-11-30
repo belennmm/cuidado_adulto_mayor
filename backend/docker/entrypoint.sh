@@ -2,6 +2,9 @@
 set -e
 
 required_variables="APP_KEY APP_URL DB_PASSWORD CORS_ALLOWED_ORIGINS"
+if [ "${MAIL_MAILER:-log}" = "resend" ]; then
+    required_variables="$required_variables RESEND_API_KEY MAIL_FROM_ADDRESS PASSWORD_RESET_URL"
+fi
 for variable_name in $required_variables; do
     eval "variable_value=\${$variable_name:-}"
     if [ -z "$variable_value" ]; then
@@ -13,6 +16,12 @@ done
 if [ "${APP_ENV:-production}" = "production" ] && [ "${APP_DEBUG:-false}" != "false" ]; then
     echo "ERROR: APP_DEBUG debe ser false en produccion." >&2
     exit 1
+fi
+
+# Los procesos auxiliares (por ejemplo, el trabajador de colas) no deben
+# repetir migraciones ni el arranque de Apache.
+if [ "$#" -gt 0 ]; then
+    exec "$@"
 fi
 
 # Remove compiled package/provider manifests before Laravel boots. This also

@@ -20,7 +20,7 @@ La API aplica permisos por operación y registro; tener un rol no concede acceso
 - **Pruebas:** PHPUnit 12, Vitest y jsdom; scripts de seguridad y de rendimiento.
 - **Infraestructura:** Docker Compose y workflows de GitHub Actions.
 
-El navegador consume `/api` desde el mismo origen del frontend. Nginx sirve los archivos estáticos y reenvía `/api/` con `proxy_pass http://backend:8080;`. Apache ejecuta Laravel en el puerto interno 8080; Laravel se conecta a `postgres:5432`. pgAdmin es una herramienta de administración separada.
+El navegador consume `/api` desde el mismo origen del frontend. Nginx sirve los archivos estáticos y reenvía `/api/` con `proxy_pass http://backend:8080;`. Apache ejecuta Laravel en el puerto interno 8080; Laravel se conecta a `postgres:5432`. El servicio `queue-worker` procesa los correos de recuperación pendientes. pgAdmin es una herramienta de administración separada.
 
 El frontend no necesita un build de npm para servirse: su Dockerfile copia los archivos a Nginx. npm se utiliza para las pruebas.
 
@@ -81,6 +81,10 @@ Guardar el resultado como `APP_KEY` en `.env`. No regenerar la clave de un entor
 | `PGADMIN_DEFAULT_EMAIL`, `PGADMIN_DEFAULT_PASSWORD` | Cuenta inicial de pgAdmin, independiente de las cuentas de la aplicación. |
 | `RUN_SEEDERS` | Control del seeding en el arranque; predeterminado `false`. |
 | `MAX_REQUEST_BYTES` | Límite del backend: 2097152 bytes por defecto. |
+| `RESEND_API_KEY` | Clave API de Resend usada para enviar correos de recuperación. |
+| `MAIL_FROM_ADDRESS` | Remitente perteneciente a un dominio verificado en Resend. |
+| `MAIL_FROM_NAME` | Nombre visible del remitente. |
+| `PASSWORD_RESET_URL` | URL HTTPS fija del formulario de nueva contraseña. |
 
 Las opciones adicionales de sesiones, auditoría, correo, recuperación de contraseña y conexiones salientes están en `backend/.env.example` y sus documentos. El servicio Compose no transmite automáticamente todas ellas: agregar una variable al `.env` de la raíz no garantiza que llegue al contenedor.
 

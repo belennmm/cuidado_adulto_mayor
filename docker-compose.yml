@@ -9,7 +9,7 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    environment:
+    environment: &backend-environment
       APP_NAME: "${APP_NAME:-Cuidado Adulto Mayor}"
       APP_ENV: "${APP_ENV:-production}"
       APP_KEY: "${APP_KEY:?APP_KEY is required}"
@@ -35,6 +35,11 @@ services:
       SANCTUM_EXPIRATION: "${SANCTUM_EXPIRATION:-60}"
       HASH_DRIVER: argon2id
       PASSWORD_CHECK_COMPROMISED: "${PASSWORD_CHECK_COMPROMISED:-true}"
+      MAIL_MAILER: resend
+      RESEND_API_KEY: "${RESEND_API_KEY:?RESEND_API_KEY is required}"
+      MAIL_FROM_ADDRESS: "${MAIL_FROM_ADDRESS:?MAIL_FROM_ADDRESS is required}"
+      MAIL_FROM_NAME: "${MAIL_FROM_NAME:-Cuidado Adulto Mayor}"
+      PASSWORD_RESET_URL: "${PASSWORD_RESET_URL:?PASSWORD_RESET_URL is required}"
       SESSION_SECURE_COOKIE: "${SESSION_SECURE_COOKIE:-true}"
       SESSION_HTTP_ONLY: "${SESSION_HTTP_ONLY:-true}"
       SESSION_SAME_SITE: "${SESSION_SAME_SITE:-lax}"
@@ -59,6 +64,32 @@ services:
       - /var/log/apache2:size=32m,noexec,nosuid
       - /var/run/apache2:size=4m,noexec,nosuid
       - /var/lock/apache2:size=4m,noexec,nosuid
+
+  queue-worker:
+    build:
+      context: ./backend
+      dockerfile: dockerfile
+      target: production
+    container_name: cuidado_queue_worker
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    environment: *backend-environment
+    command: ["php", "artisan", "queue:work", "database", "--queue=default", "--sleep=3", "--tries=3", "--timeout=60"]
+    volumes:
+      - backend_storage:/var/www/html/storage
+      - backend_cache:/var/www/html/bootstrap/cache
+    networks:
+      - cuidado_network
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 100
+    mem_limit: 256m
+    cpus: 0.50
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
 
   backend-test:
     profiles: ["test"]
