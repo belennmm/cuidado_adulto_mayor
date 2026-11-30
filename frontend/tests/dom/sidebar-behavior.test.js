@@ -33,6 +33,50 @@ async function initializeSidebar(path, activeHref) {
   return document.querySelector(".sidebar")
 }
 
+async function initializeAdminNavigation() {
+  window.history.replaceState({}, "", "/pages/admin/users.html")
+  document.body.innerHTML = `
+    <aside class="sidebar">
+      <div class="sidebar-top"></div>
+      <nav class="sidebar-nav">
+        <a class="nav-icon" href="./home-page.html" data-label="Inicio"><i></i></a>
+        <a class="nav-icon" href="./dashboard-medicines-stats.html" data-label="Medicamentos"><i></i></a>
+        <a class="nav-icon" href="./users.html" data-label="Usuarios"><i></i></a>
+        <a class="nav-icon" href="./shifts.html" data-label="Turnos"><i></i></a>
+        <a class="nav-icon" href="./adultos-mayores.html" data-label="Adultos mayores"><i></i></a>
+        <a class="nav-icon" href="./incidents.html" data-label="Incidentes"><i></i></a>
+        <a class="nav-icon" href="./routines.html" data-label="Rutinas"><i></i></a>
+        <a class="nav-icon" href="./settings.html" data-label="Configuración"><i></i></a>
+      </nav>
+    </aside>
+  `
+
+  await import("../../js/sidebar-a11y.js")
+  document.dispatchEvent(new Event("DOMContentLoaded"))
+  return Array.from(document.querySelectorAll(".sidebar-nav .nav-icon"), (link) => link.dataset.label)
+}
+
+describe("navegación administrativa", () => {
+  beforeEach(() => {
+    vi.resetModules()
+  })
+
+  it("ordena las opciones operativas de la barra lateral", async () => {
+    const labels = await initializeAdminNavigation()
+
+    expect(labels).toEqual([
+      "Inicio",
+      "Usuarios",
+      "Turnos",
+      "Adultos mayores",
+      "Medicamentos",
+      "Rutinas",
+      "Incidentes",
+      "Configuración",
+    ])
+  })
+})
+
 describe.each(roleCases)("sidebar del rol %s", (_role, path, activeHref) => {
   beforeEach(() => {
     vi.resetModules()

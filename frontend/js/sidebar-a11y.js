@@ -49,6 +49,25 @@
     }
   }
 
+  function orderAdminNavigation(sidebar) {
+    const navigation = sidebar.querySelector(".sidebar-nav")
+    if (!navigation) return
+
+    const labels = ["Usuarios", "Turnos", "Adultos mayores", "Medicamentos", "Rutinas", "Incidentes"]
+    const links = labels.map((label) =>
+      navigation.querySelector(`a.nav-icon[data-label="${label}"]`),
+    )
+
+    if (links.some((link) => !link)) return
+
+    const navigationItems = Array.from(navigation.children)
+    const lastCurrentIndex = Math.max(...links.map((link) => navigationItems.indexOf(link)))
+    const insertionPoint = navigationItems[lastCurrentIndex + 1] || null
+    const orderedLinks = document.createDocumentFragment()
+    links.forEach((link) => orderedLinks.appendChild(link))
+    navigation.insertBefore(orderedLinks, insertionPoint)
+  }
+
   function enhanceLogoutTriggers() {
     document.querySelectorAll("a.logout-trigger").forEach((trigger) => {
       const label = getLabel(trigger) || "Cerrar sesión"
@@ -283,7 +302,10 @@
     })
 
     const sidebar = document.querySelector("aside.sidebar")
-    if (sidebar) enhanceSidebarLandmarks(sidebar)
+    if (sidebar) {
+      orderAdminNavigation(sidebar)
+      enhanceSidebarLandmarks(sidebar)
+    }
     enhanceLogoutTriggers()
     setActiveRoute(links)
     setAriaCurrentActiveLinks()
