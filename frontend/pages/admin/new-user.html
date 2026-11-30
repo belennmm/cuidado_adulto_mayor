@@ -88,8 +88,8 @@
               <form class="new-user-form" id="newUserForm">
                 <div class="form-grid">
                   <div class="form-group">
-                    <label for="userType">Tipo de usuario</label>
-                    <select id="userType" name="userType">
+                    <label for="userType">Tipo de usuario <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+                    <select id="userType" name="userType" required>
                       <option value="">Seleccione tipo de usuario</option>
                       <option value="admin">Administrador</option>
                       <option value="cuidador-profesional">Cuidador Profesional</option>
@@ -98,18 +98,18 @@
                   </div>
 
                   <div class="form-group">
-                    <label for="firstName">Nombre</label>
+                    <label for="firstName">Nombre <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
                     <input type="text" id="firstName" name="firstName" placeholder="Ingrese nombre" autocomplete="given-name" required />
                   </div>
 
                   <div class="form-group">
-                    <label for="lastName">Apellido</label>
+                    <label for="lastName">Apellido <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
                     <input type="text" id="lastName" name="lastName" placeholder="Ingrese apellido" autocomplete="family-name" required />
                   </div>
 
                   <div class="form-group">
-                    <label for="email">Correo electrónico</label>
-                    <input type="email" id="email" name="email" placeholder="Ingrese correo electrónico" />
+                    <label for="email">Correo electrónico <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+                    <input type="email" id="email" name="email" placeholder="Ingrese correo electrónico" required />
                   </div>
 
                   <div class="form-group">
@@ -128,9 +128,9 @@
                   </div>
 
                   <div class="form-group full-width">
-                    <label for="password">Contraseña</label>
+                    <label for="password">Contraseña <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
                     <div class="password-input-wrap">
-                      <input type="password" id="password" name="password" placeholder="Ingrese contraseña"  minlength="15" maxlength="128" autocomplete="new-password" aria-describedby="passwordPolicyHint" />
+                      <input type="password" id="password" name="password" placeholder="Ingrese contraseña" minlength="15" maxlength="128" autocomplete="new-password" aria-describedby="passwordPolicyHint" required />
                       <button type="button" class="toggle-password" id="togglePassword">
                         <i class="bx bx-hide"></i>
                       </button>

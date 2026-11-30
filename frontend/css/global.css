@@ -32,3 +32,9 @@
   background: var(--color-primary, #5b9aea);
   color: var(--color-text-inverse, #ffffff);
 }
+
+.required-marker {
+  margin-left: 0.2em;
+  color: #c62828;
+  font-weight: 700;
+}

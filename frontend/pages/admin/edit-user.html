@@ -85,8 +85,8 @@
             <form class="edit-user-form" id="editUserForm">
               <div class="form-grid">
                 <div class="form-group">
-                  <label for="userType">Tipo de usuario</label>
-                  <select id="userType" name="userType">
+                  <label for="userType">Tipo de usuario <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+                  <select id="userType" name="userType" required>
                     <option value="">Seleccione tipo de usuario</option>
                     <option value="admin">Administrador</option>
                     <option value="profesional">Cuidador Profesional</option>
@@ -95,7 +95,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="firstName">Nombre</label>
+                  <label for="firstName">Nombre <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
                   <input
                     type="text"
                     id="firstName"
@@ -107,7 +107,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="lastName">Apellido</label>
+                  <label for="lastName">Apellido <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
                   <input
                     type="text"
                     id="lastName"
@@ -119,12 +119,13 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="email">Correo electrónico</label>
+                  <label for="email">Correo electrónico <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
                   <input
                     type="email"
                     id="email"
                     name="email"
                     placeholder="Ingrese correo electrónico"
+                    required
                   />
                 </div>
 
@@ -155,8 +156,8 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="status">Estado</label>
-                  <select id="status" name="status">
+                  <label for="status">Estado <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+                  <select id="status" name="status" required>
                     <option value="Activo">Activo</option>
                     <option value="Pendiente">Pendiente</option>
                   </select>
