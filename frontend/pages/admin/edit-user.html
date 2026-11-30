@@ -95,12 +95,26 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="username">Nombre de usuario</label>
+                  <label for="firstName">Nombre</label>
                   <input
                     type="text"
-                    id="username"
-                    name="username"
-                    placeholder="Ingrese nombre de usuario"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="Ingrese nombre"
+                    autocomplete="given-name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="lastName">Apellido</label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="Ingrese apellido"
+                    autocomplete="family-name"
+                    required
                   />
                 </div>
 
@@ -115,12 +129,13 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="location">Locación</label>
+                  <label for="location">Dirección</label>
                   <input
                     type="text"
                     id="location"
                     name="location"
-                    placeholder="Ingrese locación"
+                    placeholder="Ingrese dirección"
+                    autocomplete="street-address"
                   />
                 </div>
 
@@ -153,9 +168,14 @@
                     <input
                       type="password"
                       id="password"
-                      name="password"
+                      name="newPassword"
                       placeholder="Dejar en blanco para no cambiar"
-                     minlength="15" maxlength="128" autocomplete="new-password" aria-describedby="passwordPolicyHint" />
+                      minlength="15"
+                      maxlength="128"
+                      autocomplete="new-password"
+                      aria-describedby="passwordPolicyHint"
+                      readonly
+                    />
                     <button type="button" class="toggle-password" id="togglePassword">
                       <i class="bx bx-hide"></i>
                     </button>
@@ -172,7 +192,7 @@
                   Guardar cambios
                 </button>
               </div>
-            <p id="passwordPolicyHint">Usa de 15 a 128 caracteres, con mayusculas, minusculas, numeros y simbolos. Evita contrasenas comunes o filtradas.</p>
+            <p id="passwordPolicyHint">Usa de 15 a 128 caracteres, con mayúsculas, minúsculas, números y símbolos. Evita contraseñas comunes o filtradas.</p>
 </form>
           </section>
         </section>
@@ -219,6 +239,7 @@
   <script src="../../js/app-popup-styles.js"></script>
   <script src="../../js/app-popup.js"></script>
   <script src="../../js/api-config.js"></script>
+  <script src="../../js/ui-utils.js"></script>
   <script src="../../js/form-utils.js"></script>
   <script src="../../js/auth-session.js"></script>
 
@@ -227,7 +248,7 @@
   <script src="../../js/logout-modal.js"></script>
   <script src="../../js/sidebar-a11y.js"></script>
 
-    <script src="../../js/admin/user-form.js"></script>
-    <script src="../../js/admin/edit-user.js"></script>
+  <script src="../../js/admin/user-form.js?v=20261130-user-fields"></script>
+  <script src="../../js/admin/edit-user.js?v=20261130-user-fields"></script>
   </body>
 </html>

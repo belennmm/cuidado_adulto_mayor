@@ -45,7 +45,7 @@ async function loadOlderAdult() {
 
     const data = await window.CuidadoApi.fetchJson(`/admin/older-adults/${encodeURIComponent(olderAdultId)}`, {
       expectedRoles: ["admin"],
-      fallbackError: "No se pudo completar la operacion.",
+      fallbackError: "No se pudo completar la operación.",
     })
     await olderAdultForm.loadCaregivers({
       familySelectedId: data.older_adult?.family_caregiver_id,
@@ -73,7 +73,7 @@ async function updateOlderAdult() {
     method: "PUT",
     body: JSON.stringify(payload),
     expectedRoles: ["admin"],
-    fallbackError: "No se pudo completar la operacion.",
+    fallbackError: "No se pudo completar la operación.",
   })
 }
 
@@ -85,7 +85,7 @@ async function deleteOlderAdult() {
   return window.CuidadoApi.fetchJson(`/admin/older-adults/${encodeURIComponent(olderAdultId)}`, {
     method: "DELETE",
     expectedRoles: ["admin"],
-    fallbackError: "No se pudo completar la operacion.",
+    fallbackError: "No se pudo completar la operación.",
   })
 }
 

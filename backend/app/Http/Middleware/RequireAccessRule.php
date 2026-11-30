@@ -28,7 +28,7 @@ class RequireAccessRule
         $hasPolicy = (bool) array_filter($middleware, fn (string $rule) => str_starts_with($rule, 'can:'));
 
         if (! $authenticated || (! $accountAction && ! $hasPolicy)) {
-            return response()->json(['message' => 'No tienes permiso para realizar esta accion.'], 403);
+            return response()->json(['message' => 'No tienes permiso para realizar esta acción.'], 403);
         }
 
         return $next($request);

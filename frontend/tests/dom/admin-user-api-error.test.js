@@ -11,7 +11,7 @@ describe("error de API al crear usuarios", () => {
     document.body.innerHTML = `
       <form id="newUserForm">
         <select id="userType"><option value="cuidador_familiar" selected>Familiar</option></select>
-        <input id="username" value="Ana Pérez"><input id="email" value="ana@example.test"><input id="password" value="secreto123">
+        <input id="firstName" value="Ana"><input id="lastName" value="Pérez"><input id="email" value="ana@example.test"><input id="password" value="secreto123">
         <input id="location"><input id="phone"><input id="birthdate"><button id="togglePassword" type="button"><i></i></button><button id="submitUser" type="submit">Guardar</button>
       </form><div id="requestList"></div>
     `

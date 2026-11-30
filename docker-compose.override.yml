@@ -13,6 +13,8 @@ services:
 
   frontend:
     read_only: false
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
     cap_add:
       - CHOWN
       - SETGID

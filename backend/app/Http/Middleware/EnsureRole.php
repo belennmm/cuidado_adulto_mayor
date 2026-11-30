@@ -22,14 +22,14 @@ class EnsureRole
 
         // Only explicitly listed roles may enter; administrators have no implicit bypass.
         if (! in_array($role, $roles, true)) {
-            return response()->json(['message' => 'No tienes permiso para realizar esta accion.'], 403);
+            return response()->json(['message' => 'No tienes permiso para realizar esta acción.'], 403);
         }
 
         if (! $user->is_approved) {
             $message = match ($role) {
-                'profesional' => 'Esta informacion solo esta disponible para cuidadores profesionales aprobados.',
-                'familiar' => 'Esta informacion solo esta disponible para cuidadores familiares.',
-                default => 'Tu cuenta debe estar aprobada para realizar esta accion.',
+                'profesional' => 'Esta información solo está disponible para cuidadores profesionales aprobados.',
+                'familiar' => 'Esta información solo está disponible para cuidadores familiares.',
+                default => 'Tu cuenta debe estar aprobada para realizar esta acción.',
             };
 
             return response()->json(['message' => $message], 403);

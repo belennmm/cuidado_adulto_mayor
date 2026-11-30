@@ -98,8 +98,13 @@
                   </div>
 
                   <div class="form-group">
-                    <label for="username">Nombre de usuario</label>
-                    <input type="text" id="username" name="username" placeholder="Ingrese nombre de usuario" />
+                    <label for="firstName">Nombre</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="Ingrese nombre" autocomplete="given-name" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="lastName">Apellido</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Ingrese apellido" autocomplete="family-name" required />
                   </div>
 
                   <div class="form-group">
@@ -108,8 +113,8 @@
                   </div>
 
                   <div class="form-group">
-                    <label for="location">Locación</label>
-                    <input type="text" id="location" name="location" placeholder="Ingrese locación" />
+                    <label for="location">Dirección</label>
+                    <input type="text" id="location" name="location" placeholder="Ingrese dirección" autocomplete="street-address" />
                   </div>
 
                   <div class="form-group">
@@ -136,7 +141,7 @@
                 <div class="form-actions">
                   <button type="submit" class="primary-button">Crear usuario</button>
                 </div>
-              <p id="passwordPolicyHint">Usa de 15 a 128 caracteres, con mayusculas, minusculas, numeros y simbolos. Evita contrasenas comunes o filtradas.</p>
+              <p id="passwordPolicyHint">Usa de 15 a 128 caracteres, con mayúsculas, minúsculas, números y símbolos. Evita contraseñas comunes o filtradas.</p>
 </form>
             </section>
 
@@ -182,7 +187,7 @@
   <script src="../../js/logout-modal.js"></script>
   <script src="../../js/sidebar-a11y.js"></script>
 
-  <script src="../../js/admin/user-form.js"></script>
-  <script src="../../js/admin/new-user.js"></script>
+  <script src="../../js/admin/user-form.js?v=20261130-user-fields"></script>
+  <script src="../../js/admin/new-user.js?v=20261130-user-fields"></script>
   </body>
 </html>

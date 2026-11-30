@@ -3,7 +3,8 @@ const passwordInput = document.getElementById("password")
 const requestList = document.getElementById("requestList")
 const newUserForm = document.getElementById("newUserForm")
 const userType = document.getElementById("userType")
-const username = document.getElementById("username")
+const firstName = document.getElementById("firstName")
+const lastName = document.getElementById("lastName")
 const email = document.getElementById("email")
 const locationInput = document.getElementById("location")
 const phone = document.getElementById("phone")
@@ -12,7 +13,7 @@ const birthdate = document.getElementById("birthdate")
 const userForm = window.AdminUserForm.create({
   form: newUserForm,
   togglePassword,
-  fields: { name: username, email, password: passwordInput, role: userType, location: locationInput, phone, birthdate },
+  fields: { firstName, lastName, email, password: passwordInput, role: userType, location: locationInput, phone, birthdate },
 })
 
 let pendingRequests = []
@@ -50,8 +51,8 @@ async function createUser() {
 
   const payload = userForm.readPayload({ includePassword: true })
 
-  if (window.CuidadoForms.findMissing(payload, ["name", "email", "password", "role"]).length) {
-    await showPopup("Completa tipo de usuario, nombre, correo y contraseña.", { variant: "error" })
+  if (!firstName?.value.trim() || !lastName?.value.trim() || window.CuidadoForms.findMissing(payload, ["name", "email", "password", "role"]).length) {
+    await showPopup("Completa tipo de usuario, nombre, apellido, correo y contraseña.", { variant: "error" })
     return
   }
 
@@ -149,7 +150,7 @@ async function showRequestDetails(userId) {
     `Rol: ${getRoleLabel(request.role)}`,
     `Correo: ${request.email || "Sin correo"}`,
     `Teléfono: ${request.phone || "Sin teléfono"}`,
-    `Locacion: ${request.location || "Sin locacion"}`,
+    `Dirección: ${request.location || "Sin dirección"}`,
     `Fecha de nacimiento: ${request.birthdate || "Sin fecha"}`
   ].join("\n"), { title: "Información de solicitud" })
 }

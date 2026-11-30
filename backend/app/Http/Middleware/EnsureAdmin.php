@@ -13,7 +13,7 @@ class EnsureAdmin
     {
         if (! $request->user() || ! ResourceAccess::admin($request->user())) {
             return response()->json([
-                'message' => 'Solo un administrador puede realizar esta accion.',
+                'message' => 'Solo un administrador puede realizar esta acción.',
             ], 403);
         }
 

@@ -17,7 +17,7 @@
       }
 
       if (!isValidSchedule(horario)) {
-        setCustomRoutineMessage("Ingresa un horario valido en formato HH:MM.", true)
+        setCustomRoutineMessage("Ingresa un horario válido en formato HH:MM.", true)
         return
       }
 

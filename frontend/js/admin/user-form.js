@@ -42,6 +42,11 @@
       if (includePassword) controls.password = fields.password
 
       const payload = forms.readPayload(controls)
+      if (fields.firstName || fields.lastName) {
+        const firstName = fields.firstName?.value.trim() || ""
+        const lastName = fields.lastName?.value.trim() || ""
+        payload.name = `${firstName} ${lastName}`.trim()
+      }
       if (includePassword) payload.password = fields.password?.value || ""
       payload.role = forms.normalizeRole(payload.role)
 
@@ -56,6 +61,11 @@
     function fill(user) {
       if (fields.role) fields.role.value = user.role || ""
       if (fields.name) fields.name.value = user.name || ""
+      if (fields.firstName || fields.lastName) {
+        const [firstName = "", ...lastNameParts] = String(user.name || "").trim().split(/\s+/)
+        if (fields.firstName) fields.firstName.value = firstName
+        if (fields.lastName) fields.lastName.value = lastNameParts.join(" ")
+      }
       if (fields.email) fields.email.value = user.email || ""
       if (fields.location) fields.location.value = user.location || ""
       if (fields.phone) fields.phone.value = user.phone || ""

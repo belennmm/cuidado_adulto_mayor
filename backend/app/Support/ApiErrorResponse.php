@@ -70,11 +70,11 @@ final class ApiErrorResponse
         return match ($status) {
             400 => 'La solicitud no es válida.',
             401 => 'No autenticado.',
-            403 => 'No tienes permiso para realizar esta accion.',
+            403 => 'No tienes permiso para realizar esta acción.',
             404 => 'Recurso no encontrado.',
             405 => 'Metodo HTTP no permitido.',
             413 => 'La solicitud excede el tamano permitido.',
-            419 => 'La proteccion CSRF expiro. Recarga la pagina e intenta nuevamente.',
+            419 => 'La protección CSRF expiró. Recarga la página e intenta nuevamente.',
             422 => 'Los datos enviados no son válidos.',
             428 => 'Se requiere confirmar la contraseña actual.',
             429 => 'Demasiadas solicitudes. Intenta nuevamente mas tarde.',

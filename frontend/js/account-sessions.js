@@ -39,10 +39,10 @@
       for (const session of data.sessions) {
         const item = document.createElement("li")
         const details = document.createElement("p")
-        details.textContent = `${session.current ? "Esta sesion" : "Otra sesion"} (${session.type}) - ${session.device} - IP: ${session.ip_address || "Desconocida"} - Ultima actividad: ${session.last_activity}`
+        details.textContent = `${session.current ? "Esta sesión" : "Otra sesión"} (${session.type}) - ${session.device} - IP: ${session.ip_address || "Desconocida"} - Última actividad: ${session.last_activity}`
         const close = document.createElement("button")
         close.type = "button"
-        close.textContent = session.current ? "Cerrar esta sesion" : "Cerrar sesion"
+        close.textContent = session.current ? "Cerrar esta sesión" : "Cerrar sesión"
         close.addEventListener("click", async () => {
           close.disabled = true
           try {

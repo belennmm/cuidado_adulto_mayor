@@ -6,11 +6,11 @@
   const heading = document.createElement('h2')
   heading.textContent = 'Autenticacion de dos factores'
   const info = document.createElement('p')
-  info.textContent = 'Usa una aplicacion autenticadora. Los 10 codigos de recuperacion son de un solo uso y caducan en 7 dias. Guarda la clave y los codigos fuera de esta aplicacion. Al activar, modificar o desactivar MFA se cerraran tus sesiones. Si acabas de usar un codigo del autenticador, espera al siguiente.'
+  info.textContent = 'Usa una aplicación autenticadora. Los 10 códigos de recuperación son de un solo uso y caducan en 7 días. Guarda la clave y los códigos fuera de esta aplicación. Al activar, modificar o desactivar MFA se cerrarán tus sesiones. Si acabas de usar un código del autenticador, espera al siguiente.'
   const status = document.createElement('p')
   status.setAttribute('aria-live', 'polite')
   const form = document.createElement('form')
-  for (const [name, labelText, type] of [['current_password', 'Contrasena actual', 'password'], ['code', 'Codigo del autenticador o de recuperacion', 'text']]) {
+  for (const [name, labelText, type] of [['current_password', 'Contraseña actual', 'password'], ['code', 'Código del autenticador o de recuperación', 'text']]) {
     const label = document.createElement('label')
     label.textContent = labelText
     const input = document.createElement('input')
@@ -27,7 +27,7 @@
   let interacted = false
   let busy = false
   const buttons = []
-  for (const [label, path, method] of [['Preparar autenticador', '/mfa/setup', 'POST'], ['Confirmar activacion', '/mfa/confirm', 'POST'], ['Regenerar codigos', '/mfa/recovery-codes', 'POST'], ['Desactivar MFA', '/mfa', 'DELETE']]) {
+  for (const [label, path, method] of [['Preparar autenticador', '/mfa/setup', 'POST'], ['Confirmar activación', '/mfa/confirm', 'POST'], ['Regenerar códigos', '/mfa/recovery-codes', 'POST'], ['Desactivar MFA', '/mfa', 'DELETE']]) {
     const button = document.createElement('button')
     button.type = 'button'
     button.textContent = label
@@ -46,7 +46,7 @@
         if (data.secret) output.textContent = `Clave manual (confirma en 10 minutos): ${data.secret}`
         else {
           window.AuthSession?.clearSession()
-          if (data.recovery_codes) output.textContent = `Guarda estos codigos antes de salir:\n${data.recovery_codes.join('\n')}`
+          if (data.recovery_codes) output.textContent = `Guarda estos códigos antes de salir:\n${data.recovery_codes.join('\n')}`
           login.hidden = false
           buttons.forEach(item => { item.hidden = true })
         }
@@ -59,11 +59,11 @@
   form.addEventListener('submit', event => event.preventDefault())
   const clear = document.createElement('button')
   clear.type = 'button'
-  clear.textContent = 'Ocultar clave y codigos'
+  clear.textContent = 'Ocultar clave y códigos'
   clear.addEventListener('click', () => { output.textContent = ''; form.reset() })
   const login = document.createElement('a')
   login.href = '../../index.html'
-  login.textContent = 'Volver a iniciar sesion'
+  login.textContent = 'Volver a iniciar sesión'
   login.hidden = true
   section.append(heading, info, status, form, output, clear, login)
   anchor.parentNode.insertBefore(section, anchor)

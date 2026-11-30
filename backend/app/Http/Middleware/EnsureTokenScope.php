@@ -22,7 +22,7 @@ class EnsureTokenScope
         // Persisted API credentials have scopes; session authentication still requires current-role permissions.
         if (! in_array($required, TokenAbilities::forUser($user), true)
             || ($token instanceof PersonalAccessToken && $token->exists && ! $token->can($required))) {
-            return response()->json(['message' => 'No tienes permiso para realizar esta accion.'], 403);
+            return response()->json(['message' => 'No tienes permiso para realizar esta acción.'], 403);
         }
 
         return $next($request);

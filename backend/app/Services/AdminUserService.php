@@ -33,7 +33,7 @@ class AdminUserService
     public function approvedCaregivers(string $role, ?array $input = null): Collection|LengthAwarePaginator
     {
         if (! in_array($role, self::CAREGIVER_ROLES, true)) {
-            throw ValidationException::withMessages(['role' => ['El filtro de cuidador no es valido.']]);
+            throw ValidationException::withMessages(['role' => ['El filtro de cuidador no es válido.']]);
         }
 
         $userRole = UserRole::fromValue($role);
@@ -142,7 +142,7 @@ class AdminUserService
     private function normalizeRole(string $role): string
     {
         if (! in_array($role, UserRole::acceptedValues(), true)) {
-            throw ValidationException::withMessages(['role' => ['El rol seleccionado no es valido.']]);
+            throw ValidationException::withMessages(['role' => ['El rol seleccionado no es válido.']]);
         }
 
         return UserRole::fromValue($role)->value;
