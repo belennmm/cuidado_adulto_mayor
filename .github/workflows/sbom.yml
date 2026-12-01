@@ -16,7 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Generate repository SBOM (CycloneDX JSON)
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           path: .
           format: cyclonedx-json
