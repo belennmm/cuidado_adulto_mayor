@@ -42,7 +42,7 @@ class CentralizedRoleAuthorizationTest extends TestCase
         ]));
         $this->getJson('/api/professional/overview')
             ->assertForbidden()
-            ->assertJsonPath('message', 'Esta informacion solo esta disponible para cuidadores profesionales aprobados.');
+            ->assertJsonPath('message', 'Esta información solo está disponible para cuidadores profesionales aprobados.');
     }
 
     public function test_legacy_administrator_alias_can_access_admin_routes(): void

@@ -95,7 +95,7 @@ class PasswordRecoveryTest extends TestCase
         }
         $this->postJson('/api/reset-password', $payload)->assertUnprocessable()->assertExactJson([
             'code' => 'validation_failed',
-            'message' => 'El enlace no es valido o ha expirado. Solicita uno nuevo.',
+            'message' => 'El enlace no es válido o ha expirado. Solicita uno nuevo.',
             'errors' => [],
         ]);
         $this->assertSame($old, $user->fresh()->password);

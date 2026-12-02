@@ -29,7 +29,7 @@ class AdminUserManagementTest extends TestCase
 
         $this->getJson('/api/admin/users')
             ->assertForbidden()
-            ->assertJsonPath('message', 'Solo un administrador puede realizar esta accion.');
+            ->assertJsonPath('message', 'Solo un administrador puede realizar esta acción.');
     }
 
     public function test_admin_can_create_show_update_approve_and_delete_users(): void
