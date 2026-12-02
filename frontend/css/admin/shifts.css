@@ -19,6 +19,55 @@
 
 .embedded-shifts-calendar {
   margin-top: 2px;
+  padding: 10px;
+}
+
+.embedded-shifts-calendar .calendar-range-text {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.embedded-shifts-calendar .shifts-calendar-container {
+  min-height: 250px;
+  padding: 8px;
+}
+
+.embedded-shifts-calendar .month-calendar {
+  gap: 4px;
+}
+
+.embedded-shifts-calendar .month-day-head {
+  padding-bottom: 4px;
+  font-size: 11px;
+}
+
+.embedded-shifts-calendar .month-day-cell {
+  min-height: 78px;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.embedded-shifts-calendar .month-day-number {
+  font-size: 11px;
+}
+
+.embedded-shifts-calendar .month-day-shifts {
+  gap: 3px;
+}
+
+.embedded-shifts-calendar .calendar-shift-chip {
+  padding: 4px 5px;
+  border-radius: 6px;
+}
+
+.embedded-shifts-calendar .calendar-shift-chip strong {
+  font-size: 11px;
+}
+
+.embedded-shifts-calendar .calendar-shift-chip span {
+  margin-top: 1px;
+  font-size: 9px;
 }
 
 .embedded-calendar-header {
@@ -46,6 +95,26 @@
   margin-top: 16px;
   font-size: 16px;
   font-weight: 500;
+}
+
+.caregivers-management-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(37, 120, 232, 0.18);
+}
+
+.caregivers-management-button:hover {
+  transform: translateY(-1px);
 }
 
 .vacations-table-card {
@@ -309,6 +378,9 @@
 }
 
 @media screen and (max-width: 700px) {
+  .shifts-header {
+    flex-direction: column;
+  }
   .embedded-calendar-header {
     flex-direction: column;
   }
