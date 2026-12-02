@@ -1,6 +1,12 @@
 (() => {
   function create({ state, DAY_NAMES, DAY_SHORT_NAMES, MONTH_NAMES, escapeHtml, startOfDay, addDays, startOfWeek, startOfMonth, isSameDay, formatDateKey, getStatusClass, statusLabel, normalizeTime, formatLongDate }) {
     const el = window.CuidadoUi.element
+    function caregiverHue(shift) {
+      const numericId = Number(shift.caregiver_id)
+      if (Number.isFinite(numericId) && numericId > 0) return Math.round((numericId * 137.508) % 360)
+      return [...String(shift.caregiver_email || shift.caregiver_name || "cuidador")]
+        .reduce((hash, character) => ((hash * 31) + character.charCodeAt(0)) % 360, 0)
+    }
     function renderEmptyState(container, message) {
       container.replaceChildren(el("div", "calendar-empty-state", null, [el("i", "bx bx-calendar-x"), el("strong", "", "No hay turnos para esta vista."), el("span", "", message)]))
     }
@@ -19,6 +25,17 @@
       const button = el("button", `${className} ${getStatusClass(shift.status)}`, null, content)
       button.type = "button"
       button.dataset.shiftId = String(shift.id ?? "")
+      if (shift.status === "cancelled") {
+        button.style.backgroundColor = "#e5e7eb"
+        button.style.color = "#6b7280"
+        button.style.boxShadow = "inset 3px 0 0 #9ca3af"
+        button.title = "Cuidador de vacaciones"
+      } else {
+        const hue = caregiverHue(shift)
+        button.style.backgroundColor = `hsl(${hue} 76% 92%)`
+        button.style.color = `hsl(${hue} 68% 30%)`
+        button.style.boxShadow = `inset 3px 0 0 hsl(${hue} 68% 52%)`
+      }
       return button
     }
     function renderMonthView(container, shifts) {

@@ -133,7 +133,7 @@
 
 .shift-form {
   display: grid;
-  grid-template-columns: minmax(220px, 1.4fr) minmax(130px, 0.8fr) minmax(120px, 0.7fr) minmax(120px, 0.7fr) minmax(190px, 1fr) 130px;
+  grid-template-columns: minmax(200px, 1.35fr) repeat(4, minmax(125px, 0.75fr)) minmax(170px, 1fr) 120px;
   gap: 14px;
   align-items: end;
 }
@@ -175,6 +175,37 @@
   width: 100%;
 }
 
+.shift-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-shift-button,
+.cancel-edit-shift-button {
+  border: 1px solid #bcd5f7;
+  border-radius: 9px;
+  background: #eef5ff;
+  color: var(--color-primary);
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-shift-button {
+  width: 100%;
+  min-height: 38px;
+}
+
+.shift-form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cancel-edit-shift-button {
+  min-height: 34px;
+}
+
 .approve-request-button,
 .reject-request-button,
 .approve-vacation-button,
@@ -201,7 +232,7 @@
 .shifts-table-head,
 .shift-row {
   display: grid;
-  grid-template-columns: 1.2fr 0.7fr 0.8fr 1fr 1.2fr 112px;
+  grid-template-columns: 1.2fr 0.7fr 0.8fr 1fr 1.2fr 190px;
   gap: 12px;
   min-width: 980px;
 }
@@ -272,6 +303,13 @@
   border-radius: 10px;
   background-color: #2578e8;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
 .shift-name-group {

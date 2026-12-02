@@ -1,17 +1,35 @@
 (() => {
   function create({ state, caregiverSelect, shiftsTableBody, vacationsTableBody, DAY_LABELS, formatDate, formatTimeRange, statusLabel,
     normalizeTime = (value) => String(value || "").slice(0, 5),
-    deleteSchedule = () => {}, resolveChangeRequest = () => {}, resolveVacationRequest = () => {},
+    editSchedule = () => {}, deleteSchedule = () => {}, resolveChangeRequest = () => {}, resolveVacationRequest = () => {},
   }) {
     const el = window.CuidadoUi.element
+    function caregiverHue(user) {
+      const numericId = Number(user?.id)
+      if (Number.isFinite(numericId) && numericId > 0) return Math.round((numericId * 137.508) % 360)
+      return [...String(user?.email || user?.name || "cuidador")]
+        .reduce((hash, character) => ((hash * 31) + character.charCodeAt(0)) % 360, 0)
+    }
+    function caregiverInitials(name) {
+      const parts = String(name || "").trim().split(/\s+/).filter(Boolean)
+      if (!parts.length) return "C"
+      const first = parts[0][0]
+      const last = parts.length > 1 ? parts[parts.length - 1][0] : ""
+      return `${first}${last}`.toLocaleUpperCase("es")
+    }
     const cell = (label, text, children = [], extraClass = "") => {
       const node = el("div", `shift-cell ${extraClass}`.trim(), text, children)
       node.dataset.label = label
       return node
     }
-    const caregiverCell = (user) => cell("Cuidador", null, [
-      el("div", "shift-avatar"), el("div", "shift-name-group", null, [el("span", "", user?.name || "Cuidador"), el("span", "shift-email", user?.email || "")]),
-    ], "shift-caregiver")
+    const caregiverCell = (user) => {
+      const avatar = el("div", "shift-avatar", caregiverInitials(user?.name))
+      avatar.style.backgroundColor = `hsl(${caregiverHue(user)} 68% 52%)`
+      avatar.setAttribute("aria-label", `Iniciales de ${user?.name || "cuidador"}`)
+      return cell("Cuidador", null, [
+        avatar, el("div", "shift-name-group", null, [el("span", "", user?.name || "Cuidador"), el("span", "shift-email", user?.email || "")]),
+      ], "shift-caregiver")
+    }
     const button = (className, text, id, action) => {
       const node = el("button", className, text)
       node.type = "button"
@@ -68,7 +86,10 @@
           button("approve-request-button", "Aprobar", schedule.id, (id) => resolveChangeRequest(id, "approve")),
           button("reject-request-button", "Rechazar", schedule.id, (id) => resolveChangeRequest(id, "reject")),
         )
-        actions.push(button("delete-shift-button danger-soft-button", "Eliminar", schedule.id, deleteSchedule))
+        actions.push(el("div", "shift-action-buttons", null, [
+          button("edit-shift-button", "Editar", schedule.id, editSchedule),
+          button("delete-shift-button danger-soft-button", "Eliminar", schedule.id, deleteSchedule),
+        ]))
         shiftsTableBody.append(el("article", "shift-row", null, [
           caregiverCell(schedule.user), cell("Día", DAY_LABELS[schedule.day_of_week] || "Sin día"), cell("Horario", formatTimeRange(schedule)),
           cell("Notas", schedule.notes || "Sin notas"), cell("Solicitud", null, [renderChangeRequest(schedule)], "shift-request"), cell("Acción", null, actions),

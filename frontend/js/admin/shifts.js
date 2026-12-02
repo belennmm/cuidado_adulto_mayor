@@ -1,5 +1,7 @@
 const caregiverSelect = document.getElementById("caregiverSelect")
 const daySelect = document.getElementById("daySelect")
+const startDaySelect = document.getElementById("startDaySelect")
+const endDaySelect = document.getElementById("endDaySelect")
 const startTimeInput = document.getElementById("startTime")
 const endTimeInput = document.getElementById("endTime")
 const shiftNotesInput = document.getElementById("shiftNotes")
@@ -7,6 +9,8 @@ const shiftForm = document.getElementById("shiftForm")
 const shiftMessage = document.getElementById("shiftMessage")
 const shiftsTableBody = document.getElementById("shiftsTableBody")
 const vacationsTableBody = document.getElementById("vacationsTableBody")
+const saveShiftButton = document.getElementById("saveShiftButton")
+const cancelEditShiftButton = document.getElementById("cancelEditShiftButton")
 
 const DAY_LABELS = {
   0: "Domingo",
@@ -17,8 +21,9 @@ const DAY_LABELS = {
   5: "Viernes",
   6: "Sabado",
 }
+const WEEK_DAY_ORDER = [1, 2, 3, 4, 5, 6, 0]
 
-const state = { caregivers: [], schedules: [], vacations: [] }
+const state = { caregivers: [], schedules: [], vacations: [], editingScheduleId: null }
 
 const ADMIN_REQUEST_OPTIONS = Object.freeze({
   expectedRoles: ["admin"],
@@ -80,35 +85,78 @@ async function loadVacations(page = 1) {
   window.CuidadoUi.pagination(vacationsTableBody, data.pagination, loadVacations)
 }
 
-const { renderCaregiverOptions, renderVacations, renderSchedules, renderChangeRequest } = window.AdminShiftsView.create({ state, caregiverSelect, shiftsTableBody, vacationsTableBody, DAY_LABELS, formatDate, formatTimeRange, statusLabel, normalizeTime, deleteSchedule, resolveChangeRequest, resolveVacationRequest })
+const { renderCaregiverOptions, renderVacations, renderSchedules, renderChangeRequest } = window.AdminShiftsView.create({ state, caregiverSelect, shiftsTableBody, vacationsTableBody, DAY_LABELS, formatDate, formatTimeRange, statusLabel, normalizeTime, editSchedule, deleteSchedule, resolveChangeRequest, resolveVacationRequest })
+
+function resetScheduleForm() {
+  state.editingScheduleId = null
+  shiftForm.reset()
+  caregiverSelect.disabled = false
+  if (saveShiftButton) saveShiftButton.textContent = "Asignar"
+  if (cancelEditShiftButton) cancelEditShiftButton.hidden = true
+  if (startDaySelect) startDaySelect.value = "1"
+  if (endDaySelect) endDaySelect.value = "1"
+}
+
+function editSchedule(scheduleId) {
+  const schedule = state.schedules.find((item) => String(item.id) === String(scheduleId))
+  if (!schedule) return
+  state.editingScheduleId = schedule.id
+  caregiverSelect.value = String(schedule.user_id)
+  caregiverSelect.disabled = true
+  if (startDaySelect) startDaySelect.value = String(schedule.day_of_week)
+  if (endDaySelect) endDaySelect.value = String(schedule.day_of_week)
+  startTimeInput.value = normalizeTime(schedule.start_time)
+  endTimeInput.value = normalizeTime(schedule.end_time)
+  shiftNotesInput.value = schedule.notes || ""
+  if (saveShiftButton) saveShiftButton.textContent = "Guardar cambios"
+  if (cancelEditShiftButton) cancelEditShiftButton.hidden = false
+  shiftForm.scrollIntoView?.({ behavior: "smooth", block: "center" })
+}
 
 async function saveSchedule(event) {
   event.preventDefault()
   setMessage("")
 
   try {
+    const editingSchedule = state.schedules.find((item) => String(item.id) === String(state.editingScheduleId))
+    const firstDay = Number(startDaySelect?.value ?? editingSchedule?.day_of_week ?? daySelect?.value)
+    const lastDay = Number(endDaySelect?.value ?? firstDay)
+    const firstIndex = WEEK_DAY_ORDER.indexOf(firstDay)
+    const lastIndex = WEEK_DAY_ORDER.indexOf(lastDay)
+    const selectedDays = firstIndex <= lastIndex
+      ? WEEK_DAY_ORDER.slice(firstIndex, lastIndex + 1)
+      : [...WEEK_DAY_ORDER.slice(firstIndex), ...WEEK_DAY_ORDER.slice(0, lastIndex + 1)]
     const payload = {
-      user_id: Number(caregiverSelect.value),
-      day_of_week: Number(daySelect.value),
+      day_of_week: selectedDays[0],
       start_time: startTimeInput.value,
       end_time: endTimeInput.value,
       notes: shiftNotesInput.value.trim() || null,
     }
+    if (!state.editingScheduleId) payload.user_id = Number(caregiverSelect.value)
 
-    if (!payload.user_id) {
+    if (!state.editingScheduleId && !payload.user_id) {
       throw new Error("Selecciona un cuidador.")
     }
-
-    const data = await window.CuidadoApi.fetchJson("/admin/schedules", {
+    const isEditing = Boolean(state.editingScheduleId)
+    const requestPath = isEditing
+      ? `/schedules/${encodeURIComponent(state.editingScheduleId)}`
+      : "/admin/schedules"
+    const data = await window.CuidadoApi.fetchJson(requestPath, {
       ...ADMIN_REQUEST_OPTIONS,
-      method: "POST",
+      method: isEditing ? "PUT" : "POST",
       body: JSON.stringify(payload),
     })
+    if (selectedDays.length > 1) {
+      await Promise.all(selectedDays.slice(1).map((day) => window.CuidadoApi.fetchJson("/admin/schedules", {
+        ...ADMIN_REQUEST_OPTIONS,
+        method: "POST",
+        body: JSON.stringify({ ...payload, user_id: Number(caregiverSelect.value), day_of_week: day }),
+      })))
+    }
 
-    const message = data.message || "Turno asignado correctamente."
+    const message = data.message || (isEditing ? "Turno actualizado correctamente." : "Turno asignado correctamente.")
     setMessage(message)
-    shiftForm.reset()
-    daySelect.value = "1"
+    resetScheduleForm()
     await loadSchedules()
     if (typeof window.refreshShiftsCalendar === "function") await window.refreshShiftsCalendar()
     await showPopup(message, { variant: "success" })
@@ -229,5 +277,10 @@ async function initShiftsPage() {
 if (shiftForm) {
   shiftForm.addEventListener("submit", saveSchedule)
 }
+
+cancelEditShiftButton?.addEventListener("click", () => {
+  resetScheduleForm()
+  setMessage("")
+})
 
 initShiftsPage()
