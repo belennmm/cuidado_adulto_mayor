@@ -46,8 +46,18 @@
           <section class="shift-panel">
             <form class="shift-form" id="shiftForm">
               <div class="form-field"><label for="caregiverSelect">Cuidador</label><select id="caregiverSelect" required><option value="">Seleccionar cuidador</option></select></div>
-              <div class="form-field"><label for="startDaySelect">Desde</label><select id="startDaySelect" required><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select></div>
-              <div class="form-field"><label for="endDaySelect">Hasta</label><select id="endDaySelect" required><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select></div>
+              <fieldset class="work-days-field">
+                <legend>Días de trabajo</legend>
+                <div class="work-days-list" id="workDaysList">
+                  <label><input type="checkbox" name="work_days" value="1" />Lunes</label>
+                  <label><input type="checkbox" name="work_days" value="2" />Martes</label>
+                  <label><input type="checkbox" name="work_days" value="3" />Miércoles</label>
+                  <label><input type="checkbox" name="work_days" value="4" />Jueves</label>
+                  <label><input type="checkbox" name="work_days" value="5" />Viernes</label>
+                  <label><input type="checkbox" name="work_days" value="6" />Sábado</label>
+                  <label><input type="checkbox" name="work_days" value="0" />Domingo</label>
+                </div>
+              </fieldset>
               <div class="form-field compact-field"><label for="startTime">Inicio</label><input type="time" id="startTime" required /></div>
               <div class="form-field compact-field"><label for="endTime">Fin</label><input type="time" id="endTime" required /></div>
               <div class="form-field notes-field"><label for="shiftNotes">Notas</label><input type="text" id="shiftNotes" maxlength="255" placeholder="Opcional" /></div>

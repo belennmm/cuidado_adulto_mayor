@@ -80,19 +80,33 @@
         shiftsTableBody.append(el("div", "empty-state", "Todavía no hay turnos asignados."))
         return
       }
-      for (const schedule of state.schedules) {
+      const groupedSchedules = [...state.schedules.reduce((groups, schedule) => {
+        const key = String(schedule.user_id ?? schedule.user?.id ?? schedule.id)
+        if (!groups.has(key)) groups.set(key, [])
+        groups.get(key).push(schedule)
+        return groups
+      }, new Map()).values()]
+      const orderedDayLabels = (schedules) => [1, 2, 3, 4, 5, 6, 0]
+        .filter((day) => schedules.some((schedule) => Number(schedule.day_of_week) === day))
+        .map((day) => DAY_LABELS[day])
+        .join(", ")
+      for (const schedules of groupedSchedules) {
+        const schedule = schedules[0]
+        const scheduleIds = schedules.map((item) => item.id).join(",")
         const actions = []
         if (schedule.change_request?.status === "pending") actions.push(
           button("approve-request-button", "Aprobar", schedule.id, (id) => resolveChangeRequest(id, "approve")),
           button("reject-request-button", "Rechazar", schedule.id, (id) => resolveChangeRequest(id, "reject")),
         )
         actions.push(el("div", "shift-action-buttons", null, [
-          button("edit-shift-button", "Editar", schedule.id, editSchedule),
-          button("delete-shift-button danger-soft-button", "Eliminar", schedule.id, deleteSchedule),
+          button("edit-shift-button", "Editar", scheduleIds, editSchedule),
+          button("delete-shift-button danger-soft-button", "Eliminar", scheduleIds, deleteSchedule),
         ]))
+        const timeRanges = [...new Set(schedules.map(formatTimeRange))].join(" / ")
+        const notes = [...new Set(schedules.map((item) => item.notes || "Sin notas"))].join(" / ")
         shiftsTableBody.append(el("article", "shift-row", null, [
-          caregiverCell(schedule.user), cell("Día", DAY_LABELS[schedule.day_of_week] || "Sin día"), cell("Horario", formatTimeRange(schedule)),
-          cell("Notas", schedule.notes || "Sin notas"), cell("Solicitud", null, [renderChangeRequest(schedule)], "shift-request"), cell("Acción", null, actions),
+          caregiverCell(schedule.user), cell("Día", orderedDayLabels(schedules) || "Sin día"), cell("Horario", timeRanges),
+          cell("Notas", notes), cell("Solicitud", null, [renderChangeRequest(schedule)], "shift-request"), cell("Acción", null, actions),
         ]))
       }
     }

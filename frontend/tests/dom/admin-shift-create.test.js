@@ -21,7 +21,7 @@ describe("asignación de turnos", () => {
       fetchJson: vi.fn((path, options = {}) => {
         if (options.method === "POST") return Promise.resolve({ message: "Turno asignado correctamente." })
         if (path === "/admin/professional-caregivers") return Promise.resolve({ users: [{ id: 6, name: "Marta", email: "marta@example.test" }] })
-        if (path === "/admin/schedules") return Promise.resolve({ schedules: [] })
+        if (path.startsWith("/admin/schedules")) return Promise.resolve({ schedules: [] })
         return Promise.resolve({ vacation_requests: [] })
       }),
     }
@@ -45,9 +45,9 @@ describe("asignación de turnos", () => {
     expect(document.getElementById("shiftMessage").textContent).toContain("Turno asignado correctamente.")
   })
 
-  it("crea turnos para un rango de días de la semana", async () => {
+  it("crea turnos para los días de trabajo seleccionados", async () => {
     document.body.innerHTML = `
-      <form id="shiftForm"><select id="caregiverSelect"><option value="6">Marta</option></select><select id="startDaySelect"><option value="1">Lunes</option></select><select id="endDaySelect"><option value="3">Miércoles</option></select><input id="startTime"><input id="endTime"><input id="shiftNotes"><button type="submit">Asignar</button></form>
+      <form id="shiftForm"><select id="caregiverSelect"><option value="6">Marta</option></select><input type="checkbox" name="work_days" value="1"><input type="checkbox" name="work_days" value="2"><input type="checkbox" name="work_days" value="3"><input id="startTime"><input id="endTime"><input id="shiftNotes"><button type="submit">Asignar</button></form>
       <p id="shiftMessage"></p><div id="shiftsTableBody"></div><div id="vacationsTableBody"></div>
     `
     window.showAdminAlert = vi.fn().mockResolvedValue()
@@ -55,7 +55,7 @@ describe("asignación de turnos", () => {
       fetchJson: vi.fn((path, options = {}) => {
         if (options.method === "POST") return Promise.resolve({ message: "Turno asignado correctamente." })
         if (path === "/admin/professional-caregivers") return Promise.resolve({ users: [{ id: 6, name: "Marta", email: "marta@example.test" }] })
-        if (path === "/admin/schedules") return Promise.resolve({ schedules: [] })
+        if (path.startsWith("/admin/schedules")) return Promise.resolve({ schedules: [] })
         return Promise.resolve({ vacation_requests: [] })
       }),
     }
@@ -65,6 +65,8 @@ describe("asignación de turnos", () => {
     await import("../../js/admin/shifts.js?weekday-range")
     await flushRequests()
     document.getElementById("caregiverSelect").value = "6"
+    document.querySelector('input[name="work_days"][value="1"]').checked = true
+    document.querySelector('input[name="work_days"][value="3"]').checked = true
     document.getElementById("startTime").value = "08:00"
     document.getElementById("endTime").value = "16:00"
     document.getElementById("shiftForm").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))
@@ -73,12 +75,12 @@ describe("asignación de turnos", () => {
     const createdDays = window.CuidadoApi.fetchJson.mock.calls
       .filter(([path, options]) => path === "/admin/schedules" && options?.method === "POST")
       .map(([, options]) => JSON.parse(options.body).day_of_week)
-    expect(createdDays).toEqual([1, 2, 3])
+    expect(createdDays).toEqual([1, 3])
   })
 
   it("carga un turno existente y guarda sus cambios", async () => {
     document.body.innerHTML = `
-      <form id="shiftForm"><select id="caregiverSelect"><option value="6">Marta</option></select><select id="startDaySelect"><option value="4">Jueves</option></select><select id="endDaySelect"><option value="4">Jueves</option></select><input id="startTime"><input id="endTime"><input id="shiftNotes"><button id="saveShiftButton" type="submit">Asignar</button><button id="cancelEditShiftButton" type="button" hidden>Cancelar</button></form>
+      <form id="shiftForm"><select id="caregiverSelect"><option value="6">Marta</option></select><input type="checkbox" name="work_days" value="4"><input id="startTime"><input id="endTime"><input id="shiftNotes"><button id="saveShiftButton" type="submit">Asignar</button><button id="cancelEditShiftButton" type="button" hidden>Cancelar</button></form>
       <p id="shiftMessage"></p><div id="shiftsTableBody"></div><div id="vacationsTableBody"></div>
     `
     window.showAdminAlert = vi.fn().mockResolvedValue()
@@ -86,7 +88,7 @@ describe("asignación de turnos", () => {
       fetchJson: vi.fn((path, options = {}) => {
         if (options.method === "PUT") return Promise.resolve({ message: "Horario actualizado correctamente." })
         if (path === "/admin/professional-caregivers") return Promise.resolve({ users: [{ id: 6, name: "Marta", email: "marta@example.test" }] })
-        if (path === "/admin/schedules") return Promise.resolve({ schedules: [{ id: 12, user_id: 6, user: { name: "Marta" }, day_of_week: 4, start_time: "08:00:00", end_time: "16:00:00", notes: "Original" }] })
+        if (path.startsWith("/admin/schedules")) return Promise.resolve({ schedules: [{ id: 12, user_id: 6, user: { name: "Marta" }, day_of_week: 4, start_time: "08:00:00", end_time: "16:00:00", notes: "Original" }] })
         return Promise.resolve({ vacation_requests: [] })
       }),
     }

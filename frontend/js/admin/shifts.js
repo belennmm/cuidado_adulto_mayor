@@ -1,7 +1,6 @@
 const caregiverSelect = document.getElementById("caregiverSelect")
 const daySelect = document.getElementById("daySelect")
-const startDaySelect = document.getElementById("startDaySelect")
-const endDaySelect = document.getElementById("endDaySelect")
+const workDayInputs = [...document.querySelectorAll('input[name="work_days"]')]
 const startTimeInput = document.getElementById("startTime")
 const endTimeInput = document.getElementById("endTime")
 const shiftNotesInput = document.getElementById("shiftNotes")
@@ -23,7 +22,7 @@ const DAY_LABELS = {
 }
 const WEEK_DAY_ORDER = [1, 2, 3, 4, 5, 6, 0]
 
-const state = { caregivers: [], schedules: [], vacations: [], editingScheduleId: null }
+const state = { caregivers: [], schedules: [], vacations: [], editingScheduleIds: [] }
 
 const ADMIN_REQUEST_OPTIONS = Object.freeze({
   expectedRoles: ["admin"],
@@ -72,10 +71,13 @@ async function loadCaregivers() {
 }
 
 async function loadSchedules(page = 1) {
-  const data = await window.CuidadoApi.fetchJson(window.CuidadoUi.pagePath("/admin/schedules", page), ADMIN_REQUEST_OPTIONS)
-  state.schedules = data.schedules || []
+  const data = await window.CuidadoApi.fetchJson(`/admin/schedules?per_page=100&page=${page}`, ADMIN_REQUEST_OPTIONS)
+  const pages = data.pagination?.last_page > 1
+    ? await Promise.all(Array.from({ length: data.pagination.last_page - 1 }, (_, index) =>
+        window.CuidadoApi.fetchJson(`/admin/schedules?per_page=100&page=${index + 2}`, ADMIN_REQUEST_OPTIONS)))
+    : []
+  state.schedules = [data, ...pages].flatMap((response) => response.schedules || [])
   renderSchedules()
-  window.CuidadoUi.pagination(shiftsTableBody, data.pagination, loadSchedules)
 }
 
 async function loadVacations(page = 1) {
@@ -88,23 +90,25 @@ async function loadVacations(page = 1) {
 const { renderCaregiverOptions, renderVacations, renderSchedules, renderChangeRequest } = window.AdminShiftsView.create({ state, caregiverSelect, shiftsTableBody, vacationsTableBody, DAY_LABELS, formatDate, formatTimeRange, statusLabel, normalizeTime, editSchedule, deleteSchedule, resolveChangeRequest, resolveVacationRequest })
 
 function resetScheduleForm() {
-  state.editingScheduleId = null
+  state.editingScheduleIds = []
   shiftForm.reset()
   caregiverSelect.disabled = false
   if (saveShiftButton) saveShiftButton.textContent = "Asignar"
   if (cancelEditShiftButton) cancelEditShiftButton.hidden = true
-  if (startDaySelect) startDaySelect.value = "1"
-  if (endDaySelect) endDaySelect.value = "1"
+  workDayInputs.forEach((input) => { input.checked = false })
 }
 
-function editSchedule(scheduleId) {
-  const schedule = state.schedules.find((item) => String(item.id) === String(scheduleId))
+function editSchedule(scheduleIds) {
+  const ids = String(scheduleIds).split(",")
+  const schedules = state.schedules.filter((item) => ids.includes(String(item.id)))
+  const schedule = schedules[0]
   if (!schedule) return
-  state.editingScheduleId = schedule.id
+  state.editingScheduleIds = schedules.map((item) => item.id)
   caregiverSelect.value = String(schedule.user_id)
   caregiverSelect.disabled = true
-  if (startDaySelect) startDaySelect.value = String(schedule.day_of_week)
-  if (endDaySelect) endDaySelect.value = String(schedule.day_of_week)
+  workDayInputs.forEach((input) => {
+    input.checked = schedules.some((item) => Number(item.day_of_week) === Number(input.value))
+  })
   startTimeInput.value = normalizeTime(schedule.start_time)
   endTimeInput.value = normalizeTime(schedule.end_time)
   shiftNotesInput.value = schedule.notes || ""
@@ -118,41 +122,44 @@ async function saveSchedule(event) {
   setMessage("")
 
   try {
-    const editingSchedule = state.schedules.find((item) => String(item.id) === String(state.editingScheduleId))
-    const firstDay = Number(startDaySelect?.value ?? editingSchedule?.day_of_week ?? daySelect?.value)
-    const lastDay = Number(endDaySelect?.value ?? firstDay)
-    const firstIndex = WEEK_DAY_ORDER.indexOf(firstDay)
-    const lastIndex = WEEK_DAY_ORDER.indexOf(lastDay)
-    const selectedDays = firstIndex <= lastIndex
-      ? WEEK_DAY_ORDER.slice(firstIndex, lastIndex + 1)
-      : [...WEEK_DAY_ORDER.slice(firstIndex), ...WEEK_DAY_ORDER.slice(0, lastIndex + 1)]
+    const editingSchedules = state.schedules.filter((item) => state.editingScheduleIds.includes(item.id))
+    const editingSchedule = editingSchedules[0]
+    const selectedDays = workDayInputs.length
+      ? WEEK_DAY_ORDER.filter((day) => workDayInputs.some((input) => input.checked && Number(input.value) === day))
+      : [Number(editingSchedule?.day_of_week ?? daySelect?.value)]
+    if (!selectedDays.length) {
+      throw new Error("Selecciona al menos un día de trabajo.")
+    }
     const payload = {
       day_of_week: selectedDays[0],
       start_time: startTimeInput.value,
       end_time: endTimeInput.value,
       notes: shiftNotesInput.value.trim() || null,
     }
-    if (!state.editingScheduleId) payload.user_id = Number(caregiverSelect.value)
+    if (!editingSchedules.length) payload.user_id = Number(caregiverSelect.value)
 
-    if (!state.editingScheduleId && !payload.user_id) {
+    if (!editingSchedules.length && !payload.user_id) {
       throw new Error("Selecciona un cuidador.")
     }
-    const isEditing = Boolean(state.editingScheduleId)
-    const requestPath = isEditing
-      ? `/schedules/${encodeURIComponent(state.editingScheduleId)}`
-      : "/admin/schedules"
-    const data = await window.CuidadoApi.fetchJson(requestPath, {
-      ...ADMIN_REQUEST_OPTIONS,
-      method: isEditing ? "PUT" : "POST",
-      body: JSON.stringify(payload),
-    })
-    if (selectedDays.length > 1) {
-      await Promise.all(selectedDays.slice(1).map((day) => window.CuidadoApi.fetchJson("/admin/schedules", {
+    const isEditing = editingSchedules.length > 0
+    const responses = await Promise.all(selectedDays.map((day) => {
+      const existing = editingSchedules.find((item) => Number(item.day_of_week) === day)
+      return window.CuidadoApi.fetchJson(existing ? `/schedules/${encodeURIComponent(existing.id)}` : "/admin/schedules", {
         ...ADMIN_REQUEST_OPTIONS,
-        method: "POST",
-        body: JSON.stringify({ ...payload, user_id: Number(caregiverSelect.value), day_of_week: day }),
-      })))
-    }
+        method: existing ? "PUT" : "POST",
+        body: JSON.stringify({
+          ...payload,
+          ...(existing ? {} : { user_id: Number(caregiverSelect.value) }),
+          day_of_week: day,
+        }),
+      })
+    }))
+    const removedSchedules = editingSchedules.filter((item) => !selectedDays.includes(Number(item.day_of_week)))
+    await Promise.all(removedSchedules.map((item) => window.CuidadoApi.fetchJson(`/admin/schedules/${encodeURIComponent(item.id)}`, {
+      ...ADMIN_REQUEST_OPTIONS,
+      method: "DELETE",
+    })))
+    const data = responses[0] || {}
 
     const message = data.message || (isEditing ? "Turno actualizado correctamente." : "Turno asignado correctamente.")
     setMessage(message)
@@ -166,7 +173,7 @@ async function saveSchedule(event) {
   }
 }
 
-async function deleteSchedule(scheduleId) {
+async function deleteSchedule(scheduleIds) {
   const confirmed = window.showAdminConfirm
     ? await window.showAdminConfirm("Seguro que deseas eliminar este turno?", {
         title: "Eliminar turno",
@@ -179,10 +186,12 @@ async function deleteSchedule(scheduleId) {
   }
 
   try {
-    const data = await window.CuidadoApi.fetchJson(`/admin/schedules/${encodeURIComponent(scheduleId)}`, {
-      ...ADMIN_REQUEST_OPTIONS,
-      method: "DELETE",
-    })
+    const ids = String(scheduleIds).split(",").filter(Boolean)
+    const responses = await Promise.all(ids.map((scheduleId) => window.CuidadoApi.fetchJson(`/admin/schedules/${encodeURIComponent(scheduleId)}`, {
+        ...ADMIN_REQUEST_OPTIONS,
+        method: "DELETE",
+      })))
+    const data = responses[0] || {}
 
     const message = data.message || "Turno eliminado correctamente."
     setMessage(message)
