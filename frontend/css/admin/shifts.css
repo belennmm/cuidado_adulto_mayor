@@ -17,6 +17,30 @@
   font-size: 15px;
 }
 
+.embedded-shifts-calendar {
+  margin-top: 2px;
+}
+
+.embedded-calendar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.embedded-calendar-header h2 {
+  margin: 0;
+  color: #0a112f;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.embedded-calendar-header p {
+  margin: 6px 0 0;
+  color: #6f6f78;
+  font-size: 15px;
+}
+
 .shifts-calendar-button {
   min-width: 172px;
   margin-top: 16px;
@@ -285,6 +309,9 @@
 }
 
 @media screen and (max-width: 700px) {
+  .embedded-calendar-header {
+    flex-direction: column;
+  }
   .shift-form {
     grid-template-columns: 1fr;
   }

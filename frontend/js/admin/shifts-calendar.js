@@ -31,7 +31,7 @@
 
   const state = {
     currentDate: new Date(),
-    view: VIEW_LABELS.week,
+    view: VIEW_LABELS.month,
     shifts: [],
     events: [],
     requestId: 0,
@@ -69,7 +69,7 @@
     return `${DAY_NAMES[date.getDay()]}, ${date.getDate()} de ${MONTH_NAMES[date.getMonth()]} de ${date.getFullYear()}`
   }
 
-  async function fetchCalendarShifts() {
+  async function fetchCalendarPage(page = 1) {
     if (!window.CuidadoApi.hasSession(["admin"])) {
       throw new Error("Inicia sesión como administrador para ver el calendario.")
     }
@@ -78,8 +78,9 @@
     const params = new URLSearchParams({
       start_date: formatDateKey(startDate),
       end_date: formatDateKey(endDate),
+      per_page: "100",
+      page: String(page),
     })
-    if (state.page > 1) params.set("page", String(state.page))
     if (state.eventsPage > 1) params.set("events_page", String(state.eventsPage))
 
     const data = await window.CuidadoApi.fetchJson(`/admin/schedules/calendar?${params.toString()}`, {
@@ -92,6 +93,22 @@
       events: data.events || [],
       pagination: data.pagination,
       eventsPagination: data.events_pagination,
+    }
+  }
+
+  async function fetchCalendarShifts() {
+    const firstPage = await fetchCalendarPage(1)
+    const lastPage = Number(firstPage.pagination?.last_page || 1)
+    if (lastPage <= 1) return firstPage
+
+    const remainingPages = await Promise.all(
+      Array.from({ length: lastPage - 1 }, (_, index) => fetchCalendarPage(index + 2)),
+    )
+
+    return {
+      ...firstPage,
+      shifts: [firstPage, ...remainingPages].flatMap((page) => page.shifts),
+      pagination: null,
     }
   }
 
@@ -159,14 +176,14 @@
 
     updateViewButtons()
 
-    if (!state.shifts.length) {
-      renderEmptyState(container, "Prueba cambiando la fecha o la vista del calendario.")
+    if (state.view === VIEW_LABELS.month) {
+      renderMonthView(container, state.shifts)
       renderEvents()
       return
     }
 
-    if (state.view === VIEW_LABELS.month) {
-      renderMonthView(container, state.shifts)
+    if (!state.shifts.length) {
+      renderEmptyState(container, "Prueba cambiando la fecha o la vista del calendario.")
       renderEvents()
       return
     }
@@ -196,8 +213,12 @@
       state.shifts = data.shifts
       state.events = data.events
       renderCalendar()
-      window.CuidadoUi.pagination(container, data.pagination, async (page) => { state.page = page; await refreshCalendar() })
-      window.CuidadoUi.pagination("calendarEventsList", data.eventsPagination, async (page) => { state.eventsPage = page; await refreshCalendar() })
+      if (data.pagination) {
+        window.CuidadoUi.pagination(container, data.pagination, async (page) => { state.page = page; await refreshCalendar() })
+      }
+      if (document.getElementById("calendarEventsList")) {
+        window.CuidadoUi.pagination("calendarEventsList", data.eventsPagination, async (page) => { state.eventsPage = page; await refreshCalendar() })
+      }
       if (data.eventsPagination) {
         const total = data.eventsPagination.total
         window.CuidadoUi.setText("calendarEventsCount", `${total} ${total === 1 ? "evento" : "eventos"}`)
@@ -238,6 +259,8 @@
     state.view = view
     await refreshCalendar()
   }
+
+  window.refreshShiftsCalendar = refreshCalendar
 
   document.addEventListener("DOMContentLoaded", () => {
     const hasSession = window.CuidadoApi.hasSession(["admin"])

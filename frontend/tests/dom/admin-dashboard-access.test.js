@@ -8,7 +8,7 @@ const testDirectory = dirname(fileURLToPath(import.meta.url))
 const dashboardPages = [
   ["admin", "auth-guard-admin.js", [
     "home-page.html", "dashboard-medicines-stats.html", "users.html", "new-user.html",
-    "adultos-mayores.html", "new-adulto-mayor.html", "shifts.html", "shifts-calendar.html",
+    "adultos-mayores.html", "new-adulto-mayor.html", "shifts.html",
     "incidents.html", "routines.html", "mobility.html", "settings.html", "user-settings.html",
   ]],
   ["cuidador-profesional", "auth-guard-profesional.js", [
@@ -31,8 +31,9 @@ describe.each(dashboardPages)("navegación del dashboard %s", (directory, guard,
       expect(hrefs).toContain(`./${destination}`)
     }
     for (const href of hrefs) {
-      expect(href).toMatch(/^\.\/[\w-]+\.html$/)
-      expect(existsSync(resolve(dirname(dashboardPath), href))).toBe(true)
+      const [pagePath] = href.split("#")
+      expect(pagePath).toMatch(/^\.\/[\w-]+\.html$/)
+      expect(existsSync(resolve(dirname(dashboardPath), pagePath))).toBe(true)
     }
     expect([...page.scripts].some((script) => script.getAttribute("src")?.includes(guard))).toBe(true)
   })

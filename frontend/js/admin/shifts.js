@@ -110,6 +110,7 @@ async function saveSchedule(event) {
     shiftForm.reset()
     daySelect.value = "1"
     await loadSchedules()
+    if (typeof window.refreshShiftsCalendar === "function") await window.refreshShiftsCalendar()
     await showPopup(message, { variant: "success" })
   } catch (error) {
     setMessage(error.message, true)
@@ -138,6 +139,7 @@ async function deleteSchedule(scheduleId) {
     const message = data.message || "Turno eliminado correctamente."
     setMessage(message)
     await loadSchedules()
+    if (typeof window.refreshShiftsCalendar === "function") await window.refreshShiftsCalendar()
     await showPopup(message, { variant: "success" })
   } catch (error) {
     setMessage(error.message, true)
