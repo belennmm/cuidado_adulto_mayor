@@ -33,7 +33,7 @@ class ScheduleChangeRequest extends StrictFormRequest
     {
         if (isset($validator->failed()['end_time']['After'])) {
             throw new HttpResponseException(response()->json([
-                'message' => 'El horario es invalido.',
+                'message' => 'El horario es inválido.',
                 'errors' => $validator->errors(),
             ], 422));
         }

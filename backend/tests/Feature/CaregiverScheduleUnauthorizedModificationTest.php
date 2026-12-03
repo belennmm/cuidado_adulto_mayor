@@ -58,7 +58,7 @@ class CaregiverScheduleUnauthorizedModificationTest extends TestCase
 
         $deleteResponse
             ->assertForbidden()
-            ->assertJsonPath('message', 'Solo un administrador puede realizar esta accion.');
+            ->assertJsonPath('message', 'Solo un administrador puede realizar esta acción.');
 
         $this->assertDatabaseHas('caregiver_schedules', [
             'id' => $schedule->id,

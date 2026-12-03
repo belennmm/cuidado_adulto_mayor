@@ -44,7 +44,7 @@
   }
   async function refresh() {
     if (!pending) pending = window.CuidadoApi.fetchJson("/me").then(data => {
-      if (!saveUser(data.user)) throw new Error("Sesion no valida.")
+      if (!saveUser(data.user)) throw new Error("Sesión no válida.")
       return data.user
     }).catch(error => { clearSession(); throw error }).finally(() => { pending = null })
     return pending

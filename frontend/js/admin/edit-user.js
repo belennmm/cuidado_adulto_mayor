@@ -3,7 +3,8 @@ const passwordInput = document.getElementById("password")
 const editUserForm = document.getElementById("editUserForm")
 
 const userType = document.getElementById("userType")
-const username = document.getElementById("username")
+const firstName = document.getElementById("firstName")
+const lastName = document.getElementById("lastName")
 const email = document.getElementById("email")
 const locationInput = document.getElementById("location")
 const phone = document.getElementById("phone")
@@ -13,7 +14,7 @@ const status = document.getElementById("status")
 const userForm = window.AdminUserForm.create({
   form: editUserForm,
   togglePassword,
-  fields: { name: username, email, password: passwordInput, role: userType, location: locationInput, phone, birthdate, status },
+  fields: { firstName, lastName, email, password: passwordInput, role: userType, location: locationInput, phone, birthdate, status },
 })
 
 const openDeleteModal = document.getElementById("openDeleteModal")
@@ -25,6 +26,12 @@ const params = new URLSearchParams(window.location.search)
 const userId = params.get("id")
 let originalUser = null
 let savingUser = false
+let passwordEditingEnabled = false
+
+passwordInput?.addEventListener("focus", () => {
+  passwordEditingEnabled = true
+  passwordInput.removeAttribute("readonly")
+}, { once: true })
 
 function navigateTo(url) {
   window.CuidadoUi.navigate(url)
@@ -78,9 +85,10 @@ async function loadUser() {
 async function saveUser() {
   if (savingUser || !originalUser) return
   const payload = userForm.readPayload({ includeApproval: true })
+  if (!passwordEditingEnabled || !passwordInput?.value) delete payload.password
 
-  if (window.CuidadoForms.findMissing(payload, ["name", "email", "role"]).length) {
-    await showPopup("Completa nombre, correo y tipo de usuario.", { variant: "error" })
+  if (!firstName?.value.trim() || !lastName?.value.trim() || window.CuidadoForms.findMissing(payload, ["name", "email", "role"]).length) {
+    await showPopup("Completa nombre, apellido, correo y tipo de usuario.", { variant: "error" })
     return
   }
 

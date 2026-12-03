@@ -128,7 +128,7 @@ class MfaService
                 $secret = Totp::secret();
                 $user->forceFill(['mfa_pending_secret' => $secret, 'mfa_pending_expires_at' => now()->addMinutes(10), 'mfa_setup_attempts' => 0])->save();
 
-                return ['secret' => $secret, 'expires_in' => 600, 'message' => 'Introduce esta clave manualmente en tu aplicacion autenticadora.'];
+                return ['secret' => $secret, 'expires_in' => 600, 'message' => 'Introduce esta clave manualmente en tu aplicación autenticadora.'];
             }
             if ($action === 'confirm') {
                 if (! $user->mfa_pending_secret || ! $user->mfa_pending_expires_at || $user->mfa_pending_expires_at->lte(now()) || $user->mfa_setup_attempts >= 5) {
@@ -143,7 +143,7 @@ class MfaService
                 }
                 $user->forceFill(['mfa_secret' => $user->mfa_pending_secret, 'mfa_enabled_at' => now(), 'mfa_last_step' => $step, 'mfa_pending_secret' => null, 'mfa_pending_expires_at' => null, 'mfa_setup_attempts' => 0])->save();
 
-                return ['recovery_codes' => $this->rotateCodes($user), 'message' => 'MFA activado. Guarda los codigos fuera de la aplicacion e inicia sesion nuevamente.'];
+                return ['recovery_codes' => $this->rotateCodes($user), 'message' => 'MFA activado. Guarda los códigos fuera de la aplicación e inicia sesión nuevamente.'];
             }
             if (! $user->mfa_enabled_at || ! $this->factor($user, $data['code'])) {
                 RateLimiter::hit('mfa-account:'.$user->id, 300);
@@ -154,12 +154,12 @@ class MfaService
                 $user->forceFill(['mfa_secret' => null, 'mfa_enabled_at' => null, 'mfa_pending_secret' => null, 'mfa_pending_expires_at' => null, 'mfa_last_step' => -1])->save();
                 DB::table('mfa_recovery_codes')->where('user_id', $user->id)->delete();
 
-                return ['message' => 'MFA desactivado. Inicia sesion nuevamente.'];
+                return ['message' => 'MFA desactivado. Inicia sesión nuevamente.'];
             }
             $codes = $this->rotateCodes($user);
             app(CredentialRevocationService::class)->revoke($user);
 
-            return ['recovery_codes' => $codes, 'message' => 'Codigos regenerados. Los anteriores dejaron de funcionar. Inicia sesion nuevamente.'];
+            return ['recovery_codes' => $codes, 'message' => 'Códigos regenerados. Los anteriores dejaron de funcionar. Inicia sesión nuevamente.'];
         });
     }
 

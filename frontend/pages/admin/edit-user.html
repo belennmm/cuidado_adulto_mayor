@@ -21,10 +21,10 @@
   </head>
   <body>
     <div class="admin-layout">
-      <aside class="sidebar">
+<aside class="sidebar">
         <div class="sidebar-top"></div>
 
-        <nav class="sidebar-nav">
+<nav class="sidebar-nav">
           <a href="./home-page.html" class="nav-icon" data-label="Inicio">
             <i class="bx bxs-home"></i>
           </a>
@@ -33,38 +33,33 @@
             <i class="bx bxs-dashboard"></i>
           </a>
 
-          <a href="./dashboard-medicines-stats.html" class="nav-icon" data-label="Medicamentos">
-            <i class="bx bxs-capsule"></i>
-          </a>
-
           <a href="./users.html" class="nav-icon active" data-label="Usuarios">
             <i class="bx bxs-user"></i>
           </a>
-
           <a href="./shifts.html" class="nav-icon" data-label="Turnos">
             <i class="bx bxs-time"></i>
           </a>
-
           <a href="./adultos-mayores.html" class="nav-icon" data-label="Adultos mayores">
             <i class="bx bxs-id-card"></i>
           </a>
-
+          <a href="./dashboard-medicines-stats.html" class="nav-icon" data-label="Medicamentos">
+            <i class="bx bxs-capsule"></i>
+          </a>
+          <a href="./routines.html" class="nav-icon" data-label="Rutinas">
+            <i class="bx bxs-star"></i>
+          </a>
           <a href="./incidents.html" class="nav-icon" data-label="Incidentes">
             <i class="bx bxs-error"></i>
           </a>
 
-          <a href="./routines.html" class="nav-icon" data-label="Rutinas">
-            <i class="bx bxs-star"></i>
-          </a>
-
-          <a href="./settings.html" class="nav-icon" data-label="Configuración">
-            <i class="bx bxs-cog"></i>
-          </a>
         </nav>
 
         <div class="sidebar-bottom">
           <a href="./user-settings.html" class="nav-icon" data-label="Perfil">
             <i class="bx bx-user-circle"></i>
+          </a>
+          <a href="./settings.html" class="nav-icon" data-label="Configuración">
+            <i class="bx bxs-cog"></i>
           </a>
 
           <a href="#" class="nav-icon logout-trigger" data-label="Cerrar sesión">
@@ -90,8 +85,8 @@
             <form class="edit-user-form" id="editUserForm">
               <div class="form-grid">
                 <div class="form-group">
-                  <label for="userType">Tipo de usuario</label>
-                  <select id="userType" name="userType">
+                  <label for="userType">Tipo de usuario <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+                  <select id="userType" name="userType" required>
                     <option value="">Seleccione tipo de usuario</option>
                     <option value="admin">Administrador</option>
                     <option value="profesional">Cuidador Profesional</option>
@@ -100,32 +95,48 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="username">Nombre de usuario</label>
+                  <label for="firstName">Nombre <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
                   <input
                     type="text"
-                    id="username"
-                    name="username"
-                    placeholder="Ingrese nombre de usuario"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="Ingrese nombre"
+                    autocomplete="given-name"
+                    required
                   />
                 </div>
 
                 <div class="form-group">
-                  <label for="email">Correo electrónico</label>
+                  <label for="lastName">Apellido <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="Ingrese apellido"
+                    autocomplete="family-name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Correo electrónico <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
                   <input
                     type="email"
                     id="email"
                     name="email"
                     placeholder="Ingrese correo electrónico"
+                    required
                   />
                 </div>
 
                 <div class="form-group">
-                  <label for="location">Locación</label>
+                  <label for="location">Dirección</label>
                   <input
                     type="text"
                     id="location"
                     name="location"
-                    placeholder="Ingrese locación"
+                    placeholder="Ingrese dirección"
+                    autocomplete="street-address"
                   />
                 </div>
 
@@ -145,8 +156,8 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="status">Estado</label>
-                  <select id="status" name="status">
+                  <label for="status">Estado <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+                  <select id="status" name="status" required>
                     <option value="Activo">Activo</option>
                     <option value="Pendiente">Pendiente</option>
                   </select>
@@ -158,9 +169,14 @@
                     <input
                       type="password"
                       id="password"
-                      name="password"
+                      name="newPassword"
                       placeholder="Dejar en blanco para no cambiar"
-                     minlength="15" maxlength="128" autocomplete="new-password" aria-describedby="passwordPolicyHint" />
+                      minlength="15"
+                      maxlength="128"
+                      autocomplete="new-password"
+                      aria-describedby="passwordPolicyHint"
+                      readonly
+                    />
                     <button type="button" class="toggle-password" id="togglePassword">
                       <i class="bx bx-hide"></i>
                     </button>
@@ -177,7 +193,7 @@
                   Guardar cambios
                 </button>
               </div>
-            <p id="passwordPolicyHint">Usa de 15 a 128 caracteres, con mayusculas, minusculas, numeros y simbolos. Evita contrasenas comunes o filtradas.</p>
+            <p id="passwordPolicyHint">Usa de 15 a 128 caracteres, con mayúsculas, minúsculas, números y símbolos. Evita contraseñas comunes o filtradas.</p>
 </form>
           </section>
         </section>
@@ -224,6 +240,7 @@
   <script src="../../js/app-popup-styles.js"></script>
   <script src="../../js/app-popup.js"></script>
   <script src="../../js/api-config.js"></script>
+  <script src="../../js/ui-utils.js"></script>
   <script src="../../js/form-utils.js"></script>
   <script src="../../js/auth-session.js"></script>
 
@@ -232,7 +249,7 @@
   <script src="../../js/logout-modal.js"></script>
   <script src="../../js/sidebar-a11y.js"></script>
 
-    <script src="../../js/admin/user-form.js"></script>
-    <script src="../../js/admin/edit-user.js"></script>
+  <script src="../../js/admin/user-form.js?v=20261130-user-fields"></script>
+  <script src="../../js/admin/edit-user.js?v=20261130-user-fields"></script>
   </body>
 </html>

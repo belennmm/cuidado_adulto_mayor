@@ -10,7 +10,7 @@ describe("validaciones del formulario de usuarios", () => {
   it("impide crear un usuario cuando faltan los campos obligatorios", async () => {
     document.body.innerHTML = `
       <form id="newUserForm">
-        <select id="userType"><option value="">Seleccione</option></select><input id="username"><input id="email"><input id="password">
+        <select id="userType"><option value="">Seleccione</option></select><input id="firstName"><input id="lastName"><input id="email"><input id="password">
         <input id="location"><input id="phone"><input id="birthdate"><button id="togglePassword" type="button"><i></i></button><button type="submit">Guardar</button>
       </form><div id="requestList"></div>
     `
@@ -28,7 +28,7 @@ describe("validaciones del formulario de usuarios", () => {
     document.getElementById("newUserForm").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))
     await flushRequests()
 
-    expect(window.showAdminAlert).toHaveBeenCalledWith("Completa tipo de usuario, nombre, correo y contraseña.", { variant: "error" })
+    expect(window.showAdminAlert).toHaveBeenCalledWith("Completa tipo de usuario, nombre, apellido, correo y contraseña.", { variant: "error" })
     expect(window.CuidadoApi.fetchJson).not.toHaveBeenCalledWith("/admin/users", expect.objectContaining({ method: "POST" }))
   })
 })

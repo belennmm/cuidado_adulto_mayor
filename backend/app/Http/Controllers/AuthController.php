@@ -90,16 +90,16 @@ class AuthController extends Controller
     {
         app(PasswordRecoveryService::class)->request($request->validated('email'));
 
-        return response()->json(['message' => 'Si la cuenta existe, recibiras un enlace para restablecer la contrasena.'], 202);
+        return response()->json(['message' => 'Si la cuenta existe, recibirás un enlace para restablecer la contraseña.'], 202);
     }
 
     public function resetPassword(PasswordRecoveryRequest $request): JsonResponse
     {
         if (! app(PasswordRecoveryService::class)->reset($request->validated())) {
-            return response()->json(['message' => 'El enlace no es valido o ha expirado. Solicita uno nuevo.'], 422);
+            return response()->json(['message' => 'El enlace no es válido o ha expirado. Solicita uno nuevo.'], 422);
         }
 
-        return response()->json(['message' => 'Contrasena restablecida. Inicia sesion nuevamente.']);
+        return response()->json(['message' => 'Contraseña restablecida. Inicia sesión nuevamente.']);
     }
 
     public function logout(EmptyInputRequest $request): JsonResponse
@@ -128,7 +128,7 @@ class AuthController extends Controller
             $request->session()->regenerateToken();
         }
 
-        return response()->json(['message' => 'Todas las sesiones fueron cerradas. Inicia sesion nuevamente.']);
+        return response()->json(['message' => 'Todas las sesiones fueron cerradas. Inicia sesión nuevamente.']);
     }
 
     public function me(EmptyInputRequest $request): JsonResponse
@@ -170,7 +170,7 @@ class AuthController extends Controller
             $request->session()->regenerateToken();
         }
 
-        return response()->json(['message' => 'Sesion cerrada.', 'current' => $current]);
+        return response()->json(['message' => 'Sesión cerrada.', 'current' => $current]);
     }
 
     public function reauthenticate(RevokeSessionsRequest $request): JsonResponse
@@ -184,7 +184,7 @@ class AuthController extends Controller
     {
         $authentication = app(MfaService::class)->complete($request, $request->validated());
         if (! $authentication) {
-            return response()->json(['message' => 'Codigo no valido o expirado. Inicia sesion nuevamente.'], 422);
+            return response()->json(['message' => 'Código no válido o expirado. Inicia sesión nuevamente.'], 422);
         }
 
         return $this->finishLogin($request, $authentication);
@@ -219,7 +219,7 @@ class AuthController extends Controller
     {
         $result = app(MfaService::class)->manage($request, $action, $request->validated());
 
-        return $result ? response()->json($result) : response()->json(['message' => 'Codigo no valido o expirado.'], 422);
+        return $result ? response()->json($result) : response()->json(['message' => 'Código no válido o expirado.'], 422);
     }
 
     private function resource(User $user, Request $request): array

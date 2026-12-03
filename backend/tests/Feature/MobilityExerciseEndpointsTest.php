@@ -109,7 +109,7 @@ class MobilityExerciseEndpointsTest extends TestCase
 
         $this->postJson('/api/admin/mobility-exercises', $this->exerciseData())
             ->assertForbidden()
-            ->assertJsonPath('message', 'Solo un administrador puede realizar esta accion.');
+            ->assertJsonPath('message', 'Solo un administrador puede realizar esta acción.');
     }
 
     public function test_admin_payload_is_validated(): void

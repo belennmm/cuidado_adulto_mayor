@@ -45,7 +45,7 @@ class PendingProfessionalRoutineNoteTest extends TestCase
             ->assertForbidden()
             ->assertJsonPath(
                 'message',
-                'Esta informacion solo esta disponible para cuidadores profesionales aprobados.'
+                'Esta información solo está disponible para cuidadores profesionales aprobados.'
             );
     }
 
@@ -61,7 +61,7 @@ class PendingProfessionalRoutineNoteTest extends TestCase
             ->assertForbidden()
             ->assertJsonPath(
                 'message',
-                'Esta informacion solo esta disponible para cuidadores profesionales aprobados.'
+                'Esta información solo está disponible para cuidadores profesionales aprobados.'
             );
 
         // SCRUM-614: confirmar que no se creo informacion.

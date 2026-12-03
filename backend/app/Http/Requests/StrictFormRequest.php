@@ -25,7 +25,7 @@ abstract class StrictFormRequest extends FormRequest
                 $decoded = StrictJson::decode($this->getContent());
                 $this->checkJsonContainers($decoded, $this->ruleTree());
             } catch (JsonException) {
-                $this->rejectBody('JSON no valido: revise claves, estructura y anidamiento.');
+                $this->rejectBody('JSON no válido: revise claves, estructura y anidamiento.');
             }
         }
         // Keep query and body separate, including GET requests with JSON headers.

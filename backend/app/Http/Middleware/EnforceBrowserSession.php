@@ -34,7 +34,7 @@ class EnforceBrowserSession
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
-                return response()->json(['message' => 'La sesion expiro. Inicia sesion nuevamente.'], 401);
+                return response()->json(['message' => 'La sesión expiró. Inicia sesión nuevamente.'], 401);
             }
             $guard->setUser($current);
             $request->session()->put('auth_last_activity', now()->timestamp);

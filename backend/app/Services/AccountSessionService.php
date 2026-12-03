@@ -138,7 +138,7 @@ class AccountSessionService
                 abort_unless($row, 401);
             }
             if (! Hash::check($password, $user->password)) {
-                throw ValidationException::withMessages(['current_password' => ['La contrasena actual no es correcta.']]);
+                throw ValidationException::withMessages(['current_password' => ['La contraseña actual no es correcta.']]);
             }
             if ($row) {
                 DB::table('account_sessions')->where('id', $row->id)->update(['authenticated_at' => now()]);
@@ -155,7 +155,7 @@ class AccountSessionService
         }
         $row = $this->current($request);
         if (! $row?->authenticated_at || Carbon::parse($row->authenticated_at)->lte(now()->subMinutes((int) config('session.reauthentication_timeout', 5)))) {
-            abort(response()->json(['message' => 'Confirma tu contrasena actual para continuar.', 'code' => 'reauthentication_required'], 428));
+            abort(response()->json(['message' => 'Confirma tu contraseña actual para continuar.', 'code' => 'reauthentication_required'], 428));
         }
     }
 }

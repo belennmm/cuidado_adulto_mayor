@@ -12,8 +12,8 @@ class EnsureApproved
     {
         if (! $request->user()?->is_approved) {
             $message = match ($context) {
-                'family' => 'Esta informacion solo esta disponible para cuidadores familiares.',
-                'professional' => 'Esta informacion solo esta disponible para cuidadores profesionales aprobados.',
+                'family' => 'Esta información solo está disponible para cuidadores familiares.',
+                'professional' => 'Esta información solo está disponible para cuidadores profesionales aprobados.',
                 default => 'Tu cuenta debe estar aprobada para acceder a este recurso.',
             };
 

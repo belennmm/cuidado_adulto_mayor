@@ -153,7 +153,7 @@ class AuthService
     {
         if (! Hash::check($currentPassword, $user->password)) {
             throw ValidationException::withMessages([
-                'current_password' => ['La contrasena actual no coincide.'],
+                'current_password' => ['La contraseña actual no coincide.'],
             ]);
         }
     }

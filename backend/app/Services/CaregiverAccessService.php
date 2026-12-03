@@ -35,8 +35,8 @@ class CaregiverAccessService
         }
 
         $message = $caregiverType === self::FAMILY
-            ? 'Esta informacion solo esta disponible para cuidadores familiares.'
-            : 'Esta informacion solo esta disponible para cuidadores profesionales aprobados.';
+            ? 'Esta información solo está disponible para cuidadores familiares.'
+            : 'Esta información solo está disponible para cuidadores profesionales aprobados.';
 
         abort(response()->json(['message' => $message], 403));
     }

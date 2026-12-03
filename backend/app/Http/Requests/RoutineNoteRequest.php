@@ -15,7 +15,7 @@ class RoutineNoteRequest extends StrictFormRequest
 
     protected function failedAuthorization(): void
     {
-        throw new HttpResponseException(response()->json(['message' => 'Esta informacion solo esta disponible para cuidadores profesionales aprobados.'], 403));
+        throw new HttpResponseException(response()->json(['message' => 'Esta información solo está disponible para cuidadores profesionales aprobados.'], 403));
     }
 
     public function rules(): array

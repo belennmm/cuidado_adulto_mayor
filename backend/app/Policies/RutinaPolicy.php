@@ -14,7 +14,7 @@ class RutinaPolicy
     {
         return Access::admin($user) || Access::caregiver($user)
             ? Response::allow()
-            : Response::deny('No tienes acceso a la informacion de rutinas.');
+            : Response::deny('No tienes acceso a la información de rutinas.');
     }
 
     public function accessOlderAdult(User $user, OlderAdult $olderAdult): Response

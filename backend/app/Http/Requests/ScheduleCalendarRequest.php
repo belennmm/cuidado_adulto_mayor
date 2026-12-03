@@ -14,7 +14,7 @@ class ScheduleCalendarRequest extends StrictFormRequest
         $validator->after(function (Validator $validator) {
             if (! $validator->errors()->has('start_date') && ! $validator->errors()->has('end_date')
                 && Carbon::parse($this->input('start_date'))->diffInDays(Carbon::parse($this->input('end_date'))) > 41) {
-                $validator->errors()->add('end_date', 'El calendario permite consultar hasta 42 dias por solicitud.');
+                $validator->errors()->add('end_date', 'El calendario permite consultar hasta 42 días por solicitud.');
             }
         });
     }

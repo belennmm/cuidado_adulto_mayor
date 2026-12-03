@@ -125,12 +125,12 @@ if (mfaForm) mfaForm.addEventListener("submit", async event => {
     try {
         const data = await window.CuidadoApi.fetchJson("/mfa/verify", {
             method: "POST", auth: false, body: JSON.stringify({ challenge: mfaChallenge, code }),
-            fallbackError: "Codigo no valido o expirado"
+            fallbackError: "Código no válido o expirado"
         })
         mfaChallenge = null
         mfaForm.hidden = true
         if (window.AuthSession?.saveSession(data.user)) await redirectByRole(data.user?.role)
     } catch (error) {
-        showLoginMessage(error.message || "Codigo no valido o expirado. Vuelve a iniciar sesion.")
+        showLoginMessage(error.message || "Código no válido o expirado. Vuelve a iniciar sesión.")
     } finally { button.disabled = false }
 })
