@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../../css/global.css" />
     <link rel="stylesheet" href="../../css/admin/admin-layout.css" />
     <link rel="stylesheet" href="../../css/admin/shifts.css" />
+    <link rel="stylesheet" href="../../css/admin/shifts-calendar.css" />
     <link rel="stylesheet" href="../../css/logout-modal.css" />
     <link
       rel="stylesheet"
@@ -70,90 +71,60 @@
         <section class="page-shell shifts-page">
           <div class="shifts-header">
             <div>
-              <h1 class="shifts-title">Turnos</h1>
-              <p class="shifts-subtitle">Asignacion semanal para cuidadores profesionales.</p>
-              <a href="./shifts-calendar.html" class="shifts-calendar-button">Calendario de Turnos</a>
+              <h1 class="shifts-title">Calendario de turnos</h1>
+              <p class="shifts-subtitle">Vista mensual de todos los cuidadores y sus días asignados.</p>
             </div>
+            <a href="./caregivers.html" class="caregivers-management-button">
+              <i class="bx bxs-user-detail"></i>
+              Gestionar turnos
+            </a>
           </div>
 
-          <section class="shift-panel">
-            <form class="shift-form" id="shiftForm">
-              <div class="form-field">
-                <label for="caregiverSelect">Cuidador</label>
-                <select id="caregiverSelect" required>
-                  <option value="">Seleccionar cuidador</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label for="daySelect">Día</label>
-                <select id="daySelect" required>
-                  <option value="1">Lunes</option>
-                  <option value="2">Martes</option>
-                  <option value="3">Miercoles</option>
-                  <option value="4">Jueves</option>
-                  <option value="5">Viernes</option>
-                  <option value="6">Sabado</option>
-                  <option value="0">Domingo</option>
-                </select>
-              </div>
-
-              <div class="form-field compact-field">
-                <label for="startTime">Inicio</label>
-                <input type="time" id="startTime" required />
-              </div>
-
-              <div class="form-field compact-field">
-                <label for="endTime">Fin</label>
-                <input type="time" id="endTime" required />
-              </div>
-
-              <div class="form-field notes-field">
-                <label for="shiftNotes">Notas</label>
-                <input type="text" id="shiftNotes" maxlength="255" placeholder="Opcional" />
-              </div>
-
-              <button type="submit" class="assign-shift-button">
-                Asignar
-              </button>
-            </form>
-
-            <p class="form-message" id="shiftMessage" aria-live="polite"></p>
-          </section>
-
-          <section class="shifts-table-card">
-            <div class="shifts-table-head">
-              <span>Cuidador</span>
-              <span>Día</span>
-              <span>Horario</span>
-              <span>Notas</span>
-              <span>Solicitud</span>
-              <span>Acción</span>
-            </div>
-
-            <div class="shifts-table-body" id="shiftsTableBody"></div>
-          </section>
-
-          <section class="vacations-table-card">
-            <div class="shifts-header">
+          <section class="shifts-calendar-card embedded-shifts-calendar" id="calendario-cuidadores" aria-labelledby="calendarTitle">
+            <div class="embedded-calendar-header">
               <div>
-                <h2 class="vacations-title">Solicitudes de vacaciones</h2>
-                <p class="shifts-subtitle">Revisión de días libres para cuidadores profesionales.</p>
+                <h2 id="calendarTitle">Calendario mensual de cuidadores</h2>
+                <p>Todos los cuidadores y sus días asignados durante el mes.</p>
+              </div>
+              <div class="calendar-navigation">
+                <button type="button" class="calendar-nav-button" id="calendarPrevButton" aria-label="Mes anterior">
+                  <i class="bx bx-chevron-left"></i>
+                </button>
+                <button type="button" class="calendar-today-button" id="calendarTodayButton">Mes actual</button>
+                <button type="button" class="calendar-nav-button" id="calendarNextButton" aria-label="Mes siguiente">
+                  <i class="bx bx-chevron-right"></i>
+                </button>
               </div>
             </div>
-
-            <div class="vacations-table-head">
-              <span>Cuidador</span>
-              <span>Fechas</span>
-              <span>Motivo</span>
-              <span>Estado</span>
-              <span>Acción</span>
-            </div>
-
-            <div class="vacations-table-body" id="vacationsTableBody"></div>
+            <div class="calendar-range-text" id="calendarRangeText"></div>
+            <div class="shifts-calendar-container" id="shiftsCalendarContainer"></div>
           </section>
+
         </section>
       </main>
+    </div>
+
+    <div class="shift-detail-modal-overlay" id="shiftDetailModal" hidden>
+      <div class="shift-detail-modal-box">
+        <div class="shift-detail-header">
+          <div>
+            <h2 class="shift-detail-title">Detalle del turno</h2>
+            <p class="shift-detail-subtitle">Información completa del turno seleccionado.</p>
+          </div>
+          <button type="button" class="shift-detail-close" id="closeShiftDetailModal" aria-label="Cerrar detalle">
+            <i class="bx bx-x"></i>
+          </button>
+        </div>
+        <div class="shift-detail-grid">
+          <div class="shift-detail-item"><span>Cuidador profesional</span><strong id="detailCaregiver"></strong></div>
+          <div class="shift-detail-item"><span>Adulto mayor</span><strong id="detailOlderAdult"></strong></div>
+          <div class="shift-detail-item"><span>Fecha</span><strong id="detailDate"></strong></div>
+          <div class="shift-detail-item"><span>Hora de inicio</span><strong id="detailStartTime"></strong></div>
+          <div class="shift-detail-item"><span>Hora de fin</span><strong id="detailEndTime"></strong></div>
+          <div class="shift-detail-item"><span>Estado</span><strong id="detailStatus"></strong></div>
+        </div>
+        <div class="shift-detail-notes"><span>Notas</span><p id="detailNotes"></p></div>
+      </div>
     </div>
 
     <div class="logout-modal-overlay" id="logoutModal">
@@ -186,8 +157,9 @@
 
   <script src="../../js/logout-modal.js"></script>
   <script src="../../js/sidebar-a11y.js"></script>
-  <script src="../../js/admin/shifts-view.js"></script>
-  <script src="../../js/admin/shifts.js"></script>
+  <script src="../../js/admin/shifts-calendar-dates.js"></script>
+  <script src="../../js/admin/shifts-calendar-view.js"></script>
+  <script src="../../js/admin/shifts-calendar.js"></script>
 
 
   </body>

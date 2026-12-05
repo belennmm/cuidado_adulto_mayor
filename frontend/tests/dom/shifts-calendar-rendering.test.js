@@ -6,7 +6,7 @@ function todayKey() {
 }
 
 describe("presentación de turnos en calendario", () => {
-  it("renderiza en la vista semanal el cuidador, residente, horario y estado", async () => {
+  it("renderiza en la vista mensual el cuidador, residente y horario", async () => {
     document.body.innerHTML = `
       <button id="calendarPrevButton"></button><button id="calendarNextButton"></button><button id="calendarTodayButton"></button>
       <div id="calendarViewSwitcher"><button class="calendar-view-button" data-view="week"></button></div>
@@ -31,11 +31,10 @@ describe("presentación de turnos en calendario", () => {
     await Promise.resolve()
     await new Promise((resolve) => setTimeout(resolve, 0))
 
-    const shift = document.querySelector(".week-shift-card")
+    const shift = document.querySelector(".calendar-shift-chip")
     expect(shift.textContent).toContain("Pedro")
     expect(shift.textContent).toContain("Carlos")
     expect(shift.textContent).toContain("09:30 - 17:30")
-    expect(shift.textContent).toContain("Completado")
     expect(shift.classList.contains("status-completed")).toBe(true)
   })
 })

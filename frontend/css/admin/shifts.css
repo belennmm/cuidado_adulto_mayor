@@ -17,11 +17,104 @@
   font-size: 15px;
 }
 
+.embedded-shifts-calendar {
+  margin-top: 2px;
+  padding: 10px;
+}
+
+.embedded-shifts-calendar .calendar-range-text {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.embedded-shifts-calendar .shifts-calendar-container {
+  min-height: 250px;
+  padding: 8px;
+}
+
+.embedded-shifts-calendar .month-calendar {
+  gap: 4px;
+}
+
+.embedded-shifts-calendar .month-day-head {
+  padding-bottom: 4px;
+  font-size: 11px;
+}
+
+.embedded-shifts-calendar .month-day-cell {
+  min-height: 78px;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.embedded-shifts-calendar .month-day-number {
+  font-size: 11px;
+}
+
+.embedded-shifts-calendar .month-day-shifts {
+  gap: 3px;
+}
+
+.embedded-shifts-calendar .calendar-shift-chip {
+  padding: 4px 5px;
+  border-radius: 6px;
+}
+
+.embedded-shifts-calendar .calendar-shift-chip strong {
+  font-size: 11px;
+}
+
+.embedded-shifts-calendar .calendar-shift-chip span {
+  margin-top: 1px;
+  font-size: 9px;
+}
+
+.embedded-calendar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.embedded-calendar-header h2 {
+  margin: 0;
+  color: #0a112f;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.embedded-calendar-header p {
+  margin: 6px 0 0;
+  color: #6f6f78;
+  font-size: 15px;
+}
+
 .shifts-calendar-button {
   min-width: 172px;
   margin-top: 16px;
   font-size: 16px;
   font-weight: 500;
+}
+
+.caregivers-management-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(37, 120, 232, 0.18);
+}
+
+.caregivers-management-button:hover {
+  transform: translateY(-1px);
 }
 
 .vacations-table-card {
@@ -40,9 +133,57 @@
 
 .shift-form {
   display: grid;
-  grid-template-columns: minmax(220px, 1.4fr) minmax(130px, 0.8fr) minmax(120px, 0.7fr) minmax(120px, 0.7fr) minmax(190px, 1fr) 130px;
+  grid-template-columns: minmax(200px, 1.1fr) minmax(430px, 2.2fr) repeat(2, minmax(120px, 0.65fr)) minmax(170px, 1fr) 120px;
   gap: 14px;
   align-items: end;
+}
+
+.work-days-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.work-days-field legend {
+  margin-bottom: 7px;
+  color: #555555;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.work-days-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.work-days-list label {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 7px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.work-days-list label:has(input:checked) {
+  border-color: var(--color-primary);
+  background: #eef5ff;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.work-days-list input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--color-primary);
 }
 
 .form-field {
@@ -82,6 +223,37 @@
   width: 100%;
 }
 
+.shift-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-shift-button,
+.cancel-edit-shift-button {
+  border: 1px solid #bcd5f7;
+  border-radius: 9px;
+  background: #eef5ff;
+  color: var(--color-primary);
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-shift-button {
+  width: 100%;
+  min-height: 38px;
+}
+
+.shift-form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cancel-edit-shift-button {
+  min-height: 34px;
+}
+
 .approve-request-button,
 .reject-request-button,
 .approve-vacation-button,
@@ -108,7 +280,7 @@
 .shifts-table-head,
 .shift-row {
   display: grid;
-  grid-template-columns: 1.2fr 0.7fr 0.8fr 1fr 1.2fr 112px;
+  grid-template-columns: 1.2fr 0.7fr 0.8fr 1fr 1.2fr 190px;
   gap: 12px;
   min-width: 980px;
 }
@@ -179,6 +351,13 @@
   border-radius: 10px;
   background-color: #2578e8;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
 .shift-name-group {
@@ -248,6 +427,12 @@
   }
 }
 
+@media screen and (max-width: 1180px) {
+  .work-days-field {
+    grid-column: 1 / -1;
+  }
+}
+
 @media screen and (max-width: 900px) {
   .shifts-table-head,
   .vacations-table-head {
@@ -285,8 +470,18 @@
 }
 
 @media screen and (max-width: 700px) {
+  .shifts-header {
+    flex-direction: column;
+  }
+  .embedded-calendar-header {
+    flex-direction: column;
+  }
   .shift-form {
     grid-template-columns: 1fr;
+  }
+
+  .work-days-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .shift-panel,

@@ -1,17 +1,35 @@
 (() => {
   function create({ state, caregiverSelect, shiftsTableBody, vacationsTableBody, DAY_LABELS, formatDate, formatTimeRange, statusLabel,
     normalizeTime = (value) => String(value || "").slice(0, 5),
-    deleteSchedule = () => {}, resolveChangeRequest = () => {}, resolveVacationRequest = () => {},
+    editSchedule = () => {}, deleteSchedule = () => {}, resolveChangeRequest = () => {}, resolveVacationRequest = () => {},
   }) {
     const el = window.CuidadoUi.element
+    function caregiverHue(user) {
+      const numericId = Number(user?.id)
+      if (Number.isFinite(numericId) && numericId > 0) return Math.round((numericId * 137.508) % 360)
+      return [...String(user?.email || user?.name || "cuidador")]
+        .reduce((hash, character) => ((hash * 31) + character.charCodeAt(0)) % 360, 0)
+    }
+    function caregiverInitials(name) {
+      const parts = String(name || "").trim().split(/\s+/).filter(Boolean)
+      if (!parts.length) return "C"
+      const first = parts[0][0]
+      const last = parts.length > 1 ? parts[parts.length - 1][0] : ""
+      return `${first}${last}`.toLocaleUpperCase("es")
+    }
     const cell = (label, text, children = [], extraClass = "") => {
       const node = el("div", `shift-cell ${extraClass}`.trim(), text, children)
       node.dataset.label = label
       return node
     }
-    const caregiverCell = (user) => cell("Cuidador", null, [
-      el("div", "shift-avatar"), el("div", "shift-name-group", null, [el("span", "", user?.name || "Cuidador"), el("span", "shift-email", user?.email || "")]),
-    ], "shift-caregiver")
+    const caregiverCell = (user) => {
+      const avatar = el("div", "shift-avatar", caregiverInitials(user?.name))
+      avatar.style.backgroundColor = `hsl(${caregiverHue(user)} 68% 52%)`
+      avatar.setAttribute("aria-label", `Iniciales de ${user?.name || "cuidador"}`)
+      return cell("Cuidador", null, [
+        avatar, el("div", "shift-name-group", null, [el("span", "", user?.name || "Cuidador"), el("span", "shift-email", user?.email || "")]),
+      ], "shift-caregiver")
+    }
     const button = (className, text, id, action) => {
       const node = el("button", className, text)
       node.type = "button"
@@ -62,16 +80,33 @@
         shiftsTableBody.append(el("div", "empty-state", "Todavía no hay turnos asignados."))
         return
       }
-      for (const schedule of state.schedules) {
+      const groupedSchedules = [...state.schedules.reduce((groups, schedule) => {
+        const key = String(schedule.user_id ?? schedule.user?.id ?? schedule.id)
+        if (!groups.has(key)) groups.set(key, [])
+        groups.get(key).push(schedule)
+        return groups
+      }, new Map()).values()]
+      const orderedDayLabels = (schedules) => [1, 2, 3, 4, 5, 6, 0]
+        .filter((day) => schedules.some((schedule) => Number(schedule.day_of_week) === day))
+        .map((day) => DAY_LABELS[day])
+        .join(", ")
+      for (const schedules of groupedSchedules) {
+        const schedule = schedules[0]
+        const scheduleIds = schedules.map((item) => item.id).join(",")
         const actions = []
         if (schedule.change_request?.status === "pending") actions.push(
           button("approve-request-button", "Aprobar", schedule.id, (id) => resolveChangeRequest(id, "approve")),
           button("reject-request-button", "Rechazar", schedule.id, (id) => resolveChangeRequest(id, "reject")),
         )
-        actions.push(button("delete-shift-button danger-soft-button", "Eliminar", schedule.id, deleteSchedule))
+        actions.push(el("div", "shift-action-buttons", null, [
+          button("edit-shift-button", "Editar", scheduleIds, editSchedule),
+          button("delete-shift-button danger-soft-button", "Eliminar", scheduleIds, deleteSchedule),
+        ]))
+        const timeRanges = [...new Set(schedules.map(formatTimeRange))].join(" / ")
+        const notes = [...new Set(schedules.map((item) => item.notes || "Sin notas"))].join(" / ")
         shiftsTableBody.append(el("article", "shift-row", null, [
-          caregiverCell(schedule.user), cell("Día", DAY_LABELS[schedule.day_of_week] || "Sin día"), cell("Horario", formatTimeRange(schedule)),
-          cell("Notas", schedule.notes || "Sin notas"), cell("Solicitud", null, [renderChangeRequest(schedule)], "shift-request"), cell("Acción", null, actions),
+          caregiverCell(schedule.user), cell("Día", orderedDayLabels(schedules) || "Sin día"), cell("Horario", timeRanges),
+          cell("Notas", notes), cell("Solicitud", null, [renderChangeRequest(schedule)], "shift-request"), cell("Acción", null, actions),
         ]))
       }
     }
