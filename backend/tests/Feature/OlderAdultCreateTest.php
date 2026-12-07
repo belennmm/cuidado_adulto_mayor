@@ -36,6 +36,7 @@ class OlderAdultCreateTest extends TestCase
 
         $payload = [
             'full_name' => 'Rosa Martinez',
+            'address' => 'Zona 1, Ciudad de Guatemala',
             'age' => 82,
             'birthdate' => '1944-05-12',
             'gender' => 'Femenino',
@@ -69,6 +70,7 @@ class OlderAdultCreateTest extends TestCase
                 'older_adult' => [
                     'id',
                     'full_name',
+                    'address',
                     'age',
                     'birthdate',
                     'gender',
@@ -90,6 +92,7 @@ class OlderAdultCreateTest extends TestCase
             ])
             ->assertJsonPath('message', 'Adulto mayor creado correctamente.')
             ->assertJsonPath('older_adult.full_name', 'Rosa Martinez')
+            ->assertJsonPath('older_adult.address', 'Zona 1, Ciudad de Guatemala')
             ->assertJsonPath('older_adult.age', 82)
             ->assertJsonPath('older_adult.birthdate', '1944-05-12')
             ->assertJsonPath('older_adult.room', 'A-101')
@@ -106,6 +109,7 @@ class OlderAdultCreateTest extends TestCase
 
         $this->assertDatabaseHas('older_adults', [
             'full_name' => 'Rosa Martinez',
+            'address' => 'Zona 1, Ciudad de Guatemala',
             'age' => 82,
             'birthdate' => '1944-05-12 00:00:00',
             'room' => 'A-101',

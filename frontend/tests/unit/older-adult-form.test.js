@@ -53,7 +53,9 @@ describe("OlderAdultForm", () => {
   it("construye el mismo payload para creación con medicamentos", () => {
     document.body.innerHTML = `
       <form id="adultForm">
-        <input name="fullName" value="Rosa Martínez">
+        <input name="firstName" value="Rosa">
+        <input name="lastName" value="Martínez">
+        <input name="address" value="Zona 1, Ciudad de Guatemala">
         <input name="age" value="82">
         <input name="birthdate" value="1944-02-10">
         <select name="gender"><option value="femenino" selected>Femenino</option></select>
@@ -77,6 +79,7 @@ describe("OlderAdultForm", () => {
 
     expect(controller.buildPayload()).toMatchObject({
       full_name: "Rosa Martínez",
+      address: "Zona 1, Ciudad de Guatemala",
       age: "82",
       family_caregiver_id: "3",
       professional_caregiver_id: "5",
@@ -87,7 +90,7 @@ describe("OlderAdultForm", () => {
   it("llena los campos de edición y conserva ids de medicamentos", () => {
     document.body.innerHTML = `
       <form id="adultForm">
-        <input name="fullName"><input name="age"><input name="birthdate">
+        <input name="firstName"><input name="lastName"><input name="address"><input name="age"><input name="birthdate">
         <select name="gender"><option value="femenino">Femenino</option></select>
         <input name="room"><select name="status"><option value="estable">Estable</option></select>
         <select name="caregiverFamily"><option value="3">Familia</option></select>
@@ -100,14 +103,18 @@ describe("OlderAdultForm", () => {
     const form = document.getElementById("adultForm")
     const controller = window.OlderAdultForm.create({ form, medicinesList: document.getElementById("medicines"), includeMedicationIds: true })
     controller.fill({
-      full_name: "Rosa",
+      full_name: "Rosa María de León",
+      address: "Zona 2",
       birthdate: "1944-02-10T00:00:00",
       family_caregiver_id: 3,
       professional_caregiver_id: 5,
       medications: [{ id: 9, name: "Losartán", days: ["lunes"] }],
     })
 
-    expect(form.elements.fullName.value).toBe("Rosa")
+    expect(form.elements.firstName.value).toBe("Rosa")
+    expect(form.elements.lastName.value).toBe("María de León")
+    expect(form.elements.address.value).toBe("Zona 2")
+    expect(controller.buildPayload().full_name).toBe("Rosa María de León")
     expect(form.elements.birthdate.value).toBe("1944-02-10")
     expect(controller.buildPayload().medications[0]).toMatchObject({ id: 9, name: "Losartán" })
   })

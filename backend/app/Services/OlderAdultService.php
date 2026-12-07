@@ -64,7 +64,7 @@ class OlderAdultService
     private function allowedData(array $data): array
     {
         return Arr::only($data, [
-            'full_name', 'age', 'birthdate', 'gender', 'room', 'status',
+            'full_name', 'address', 'age', 'birthdate', 'gender', 'room', 'status',
             'caregiver_family', 'family_caregiver_id', 'professional_caregiver_id',
             'emergency_contact_name', 'emergency_contact_phone', 'allergies',
             'medical_history', 'notes', 'medications',

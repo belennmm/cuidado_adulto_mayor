@@ -32,6 +32,7 @@ class OlderAdultUpdateTest extends TestCase
 
         $updatedData = [
             'full_name' => 'Adulto Actualizado',
+            'address' => 'Avenida Reforma 12-34',
             'age' => 75,
             'gender' => 'Masculino',
             'room' => 'TEST-03',
@@ -43,6 +44,7 @@ class OlderAdultUpdateTest extends TestCase
             ->assertJsonPath('message', 'Adulto mayor actualizado correctamente.')
             ->assertJsonPath('older_adult.id', $olderAdult['id'])
             ->assertJsonPath('older_adult.full_name', 'Adulto Actualizado')
+            ->assertJsonPath('older_adult.address', 'Avenida Reforma 12-34')
             ->assertJsonPath('older_adult.age', 75)
             ->assertJsonPath('older_adult.room', 'TEST-03')
             ->assertJsonPath('older_adult.status', 'En observacion');
@@ -50,6 +52,7 @@ class OlderAdultUpdateTest extends TestCase
         $this->assertDatabaseHas('older_adults', [
             'id' => $olderAdult['id'],
             'full_name' => 'Adulto Actualizado',
+            'address' => 'Avenida Reforma 12-34',
             'age' => 75,
             'room' => 'TEST-03',
             'status' => 'En observacion',

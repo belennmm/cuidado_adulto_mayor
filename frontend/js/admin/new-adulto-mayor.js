@@ -42,8 +42,8 @@ if (newOlderAdultForm) {
     const submitButton = newOlderAdultForm.querySelector(".primary-button")
     const payload = olderAdultForm.buildPayload()
 
-    if (window.CuidadoForms.findMissing(payload, ["full_name"]).length) {
-      await showPopup("Ingresa el nombre completo del adulto mayor.", { variant: "error" })
+    if (!olderAdultForm.hasCompleteName()) {
+      await showPopup("Ingresa el nombre y apellido del adulto mayor.", { variant: "error" })
       return
     }
 

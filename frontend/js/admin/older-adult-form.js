@@ -10,7 +10,9 @@
   ]
 
   const FIELD_NAMES = Object.freeze({
-    full_name: "fullName",
+    first_name: "firstName",
+    last_name: "lastName",
+    address: "address",
     age: "age",
     birthdate: "birthdate",
     gender: "gender",
@@ -24,6 +26,14 @@
     medical_history: "medicalHistory",
     notes: "notes",
   })
+
+  function splitFullName(value = "") {
+    const parts = String(value).trim().split(/\s+/).filter(Boolean)
+    return {
+      first_name: parts.shift() || "",
+      last_name: parts.join(" "),
+    }
+  }
 
   function createMedicineManager(list) {
     let count = 0
@@ -145,19 +155,28 @@
           { formData, key: formName },
         ])
       )
+      const payload = window.CuidadoForms.readPayload(fields)
+      const firstName = payload.first_name || ""
+      const lastName = payload.last_name || ""
+      delete payload.first_name
+      delete payload.last_name
 
       return {
-        ...window.CuidadoForms.readPayload(fields),
+        ...payload,
+        full_name: [firstName, lastName].filter(Boolean).join(" "),
         medications: medicines.read({ includeIds: includeMedicationIds }),
       }
     }
 
     function fill(olderAdult = {}) {
+      const nameParts = splitFullName(olderAdult.full_name)
       Object.entries(FIELD_NAMES).forEach(([payloadName, formName]) => {
         const control = getControl(formName)
         if (!control) return
 
-        let value = olderAdult[payloadName]
+        let value = payloadName === "first_name" || payloadName === "last_name"
+          ? nameParts[payloadName]
+          : olderAdult[payloadName]
         if (payloadName === "birthdate" && value) value = String(value).slice(0, 10)
         if (payloadName.endsWith("_caregiver_id") && value) value = String(value)
         control.value = value ?? ""
@@ -180,7 +199,11 @@
       ])
     }
 
-    return Object.freeze({ buildPayload, fill, loadCaregivers, medicines })
+    function hasCompleteName() {
+      return Boolean(getControl("firstName")?.value.trim() && getControl("lastName")?.value.trim())
+    }
+
+    return Object.freeze({ buildPayload, fill, hasCompleteName, loadCaregivers, medicines })
   }
 
   window.OlderAdultForm = Object.freeze({ create, createMedicineManager, loadCaregiverOptions })

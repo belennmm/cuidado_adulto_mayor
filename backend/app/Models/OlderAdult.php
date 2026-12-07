@@ -13,6 +13,7 @@ class OlderAdult extends Model
 
     protected $fillable = [
         'full_name',
+        'address',
         'age',
         'birthdate',
         'gender',
