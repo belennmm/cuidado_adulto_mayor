@@ -51,6 +51,8 @@ function renderOlderAdults(list) {
   window.CuidadoUi.renderCollection(olderAdultsTableBody, list, (adult) => {
     const name = cell("Nombre", null, [el("div", "older-adult-avatar"), el("span", "", adult.full_name)])
     name.classList.add("older-adult-name")
+    const status = cell("Estado", null, [el("span", `status-badge ${getStatusClass(adult.status)}`, adult.status || "Estable")])
+    status.classList.add("older-adult-status")
     const actions = cell("Acción", null)
     actions.classList.add("older-adult-actions")
     for (const [className, label, page, parameter] of [
@@ -66,11 +68,14 @@ function renderOlderAdults(list) {
       })
       actions.append(button)
     }
-    return el("article", "older-adult-row", null, [
-      name, cell("Edad", adult.age ?? "Sin edad"), cell("Encargado", adult.caregiver_family || "Sin encargado"),
-      cell("Habitacion", adult.room || "Sin habitacion"),
-      cell("Estado", null, [el("span", `status-badge ${getStatusClass(adult.status)}`, adult.status || "Estable")]), actions,
+    const header = el("div", "older-adult-card-header", null, [name, status])
+    const details = el("div", "older-adult-card-details", null, [
+      cell("Edad", adult.age ?? "Sin edad"),
+      cell("Encargado", adult.caregiver_family || "Sin encargado"),
+      cell("Habitación", adult.room || "Sin habitación"),
     ])
+
+    return el("article", "older-adult-row older-adult-card", null, [header, details, actions])
   }, "No se encontraron adultos mayores.")
 }
 
