@@ -27,10 +27,10 @@ function clearSession() {
 }
 
 const roleRedirects = {
-    admin: "./pages/admin/home-page.html",
-    cuidador_profesional: "./pages/cuidador-profesional/home-page.html",
+    admin: "./pages/admin/dashboard.html",
+    cuidador_profesional: "./pages/cuidador-profesional/dashboard.html",
     cuidador_familiar: "./pages/cuidador-familiar/home-page.html",
-    profesional: "./pages/cuidador-profesional/home-page.html",
+    profesional: "./pages/cuidador-profesional/dashboard.html",
     familiar: "./pages/cuidador-familiar/home-page.html"
 }
 

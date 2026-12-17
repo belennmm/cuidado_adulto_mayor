@@ -7,12 +7,12 @@ const testDirectory = dirname(fileURLToPath(import.meta.url))
 
 const dashboardPages = [
   ["admin", "auth-guard-admin.js", [
-    "home-page.html", "dashboard-medicines-stats.html", "users.html", "new-user.html",
+    "dashboard-medicines-stats.html", "users.html", "new-user.html",
     "adultos-mayores.html", "new-adulto-mayor.html", "shifts.html",
     "incidents.html", "routines.html", "mobility.html", "settings.html", "user-settings.html",
   ]],
   ["cuidador-profesional", "auth-guard-profesional.js", [
-    "home-page.html", "adultos-mayores.html", "shift.html", "routines.html",
+    "adultos-mayores.html", "shift.html", "routines.html",
     "incidents.html", "mobility.html", "user-settings.html",
   ]],
   ["cuidador-familiar", "auth-guard-familiar.js", [

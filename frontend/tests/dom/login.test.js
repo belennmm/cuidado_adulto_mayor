@@ -44,7 +44,7 @@ describe("formulario de inicio de sesión", () => {
 
     await vi.waitFor(() => expect(fetchJson).toHaveBeenCalledWith("/login", expect.objectContaining({ method: "POST", auth: false })))
     expect(saveSession).toHaveBeenCalledWith({ id: 1, role: "admin" })
-    expect(window.navigateWithLoading).toHaveBeenCalledWith("./pages/admin/home-page.html")
+    expect(window.navigateWithLoading).toHaveBeenCalledWith("./pages/admin/dashboard.html")
   })
 
   it("muestra el error devuelto por la API", async () => {
