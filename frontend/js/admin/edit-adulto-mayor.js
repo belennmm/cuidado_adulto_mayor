@@ -61,8 +61,8 @@ async function loadOlderAdult() {
 async function updateOlderAdult() {
   const payload = olderAdultForm.buildPayload()
 
-  if (window.CuidadoForms.findMissing(payload, ["full_name"]).length) {
-    throw new Error("Ingresa el nombre completo del adulto mayor.")
+  if (!olderAdultForm.hasCompleteName()) {
+    throw new Error("Ingresa el nombre y apellido del adulto mayor.")
   }
 
   if (!window.CuidadoApi.hasSession(["admin"])) {

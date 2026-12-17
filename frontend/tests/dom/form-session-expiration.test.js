@@ -40,7 +40,7 @@ beforeEach(async () => {
 describe("expediente administrativo con medicamentos: una sola escritura", () => {
   it.each([401, 422, 201])("maneja la respuesta %s sin confundir rechazo con guardado", async (status) => {
     document.body.innerHTML = `
-      <form id="newOlderAdultForm"><input name="fullName" value="Persona en edición">
+      <form id="newOlderAdultForm"><input name="firstName" value="Persona"><input name="lastName" value="en edición">
         <textarea name="medicalHistory">Historia sin enviar</textarea>
         <button type="submit" class="primary-button">Crear adulto mayor</button></form>
       <div id="medicinesList"></div><button id="addMedicineButton"></button>`
@@ -67,7 +67,8 @@ describe("expediente administrativo con medicamentos: una sola escritura", () =>
     } else {
       expectRejectedSubmission(status)
       expect(reset).not.toHaveBeenCalled()
-      expect(form.elements.fullName.value).toBe("Persona en edición")
+      expect(form.elements.firstName.value).toBe("Persona")
+      expect(form.elements.lastName.value).toBe("en edición")
       expect(form.elements.medicalHistory.value).toBe("Historia sin enviar")
       expect(document.getElementById("medicineName1").value).toBe("Medicamento de prueba")
     }

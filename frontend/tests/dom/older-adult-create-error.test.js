@@ -9,7 +9,7 @@ async function flushRequests() {
 describe("error de creación de adulto mayor", () => {
   it("muestra el error del backend y restablece el botón", async () => {
     document.body.innerHTML = `
-      <form id="newOlderAdultForm"><input name="fullName" value="Rosa Martínez"><button class="primary-button" type="submit">Crear adulto mayor</button></form>
+      <form id="newOlderAdultForm"><input name="firstName" value="Rosa"><input name="lastName" value="Martínez"><button class="primary-button" type="submit">Crear adulto mayor</button></form>
       <div id="medicinesList"></div><button id="addMedicineButton"></button>
     `
     window.showAdminAlert = vi.fn().mockResolvedValue()

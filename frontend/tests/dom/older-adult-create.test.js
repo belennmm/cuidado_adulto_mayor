@@ -9,7 +9,8 @@ async function flushRequests() {
 function renderForm() {
   document.body.innerHTML = `
     <form id="newOlderAdultForm">
-      <input name="fullName" value="Rosa Martínez"><input name="age" value="82">
+      <input name="firstName" value="Rosa"><input name="lastName" value="Martínez">
+      <input name="address" value="Zona 1"><input name="age" value="82">
       <input name="birthdate" value="1944-02-10"><select name="gender"><option value="Femenino" selected>Femenino</option></select>
       <input name="room" value="12"><select name="status"><option value="Estable" selected>Estable</option></select>
       <select name="caregiverFamily"></select><select name="professionalCaregiver"></select>
@@ -45,6 +46,9 @@ describe("creación de adulto mayor", () => {
     expect(window.CuidadoApi.fetchJson).toHaveBeenCalledWith("/admin/older-adults", expect.objectContaining({
       method: "POST",
       body: expect.stringContaining('"full_name":"Rosa Martínez"'),
+    }))
+    expect(window.CuidadoApi.fetchJson).toHaveBeenCalledWith("/admin/older-adults", expect.objectContaining({
+      body: expect.stringContaining('"address":"Zona 1"'),
     }))
     expect(window.showAdminAlert).toHaveBeenCalledWith("Adulto mayor creado correctamente.", { variant: "success" })
     expect(window.navigateWithLoading).toHaveBeenCalledWith("./adultos-mayores.html")

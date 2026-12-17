@@ -87,8 +87,13 @@
             <form class="edit-older-adult-form" id="editOlderAdultForm">
               <div class="form-grid">
                 <div class="form-group">
-                  <label for="fullName">Nombre completo</label>
-                  <input type="text" id="fullName" name="fullName" placeholder="Ingrese nombre completo" />
+                  <label for="firstName">Nombre</label>
+                  <input type="text" id="firstName" name="firstName" placeholder="Ingrese nombre" autocomplete="given-name" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="lastName">Apellido</label>
+                  <input type="text" id="lastName" name="lastName" placeholder="Ingrese apellido" autocomplete="family-name" required />
                 </div>
 
                 <div class="form-group">
@@ -109,6 +114,11 @@
                     <option value="Masculino">Masculino</option>
                     <option value="Otro">Otro</option>
                   </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="address">Dirección</label>
+                  <input type="text" id="address" name="address" placeholder="Ingrese dirección" autocomplete="street-address" />
                 </div>
 
                 <div class="form-group">

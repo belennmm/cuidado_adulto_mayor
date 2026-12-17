@@ -1,8 +1,30 @@
 (() => {
   const api = window.ProfessionalCare
 
+  function renderMedication(medication) {
+    const administrationStatus = medication.due_today
+      ? medication.administered_today ? "Administrado hoy" : "Pendiente hoy"
+      : "No corresponde hoy"
+
+    return `
+      <li class="adult-medication-item">
+        <div class="adult-medication-heading">
+          <strong>${api.escapeHtml(medication.name || "Medicamento")}</strong>
+          <span class="adult-medication-status">${api.escapeHtml(administrationStatus)}</span>
+        </div>
+        <p><span>Dosis:</span> ${api.escapeHtml(medication.dosage || "Sin dosis registrada")}</p>
+        <p><span>Horario:</span> ${api.escapeHtml(medication.schedule || "Sin horario registrado")}</p>
+        ${medication.notes ? `<p><span>Nota:</span> ${api.escapeHtml(medication.notes)}</p>` : ""}
+      </li>
+    `
+  }
+
   function renderAdult(adult) {
-    const meds = adult.medications_count ?? adult.medications?.length ?? 0
+    const medications = Array.isArray(adult.medications) ? adult.medications : []
+    const activeMedications = medications.filter((medication) => medication.is_active !== false)
+    const medicationSheet = activeMedications.length
+      ? `<ul class="adult-medication-list">${activeMedications.map(renderMedication).join("")}</ul>`
+      : '<p class="adult-medication-empty">No tiene medicamentos activos registrados.</p>'
 
     return `
       <article class="professional-card">
@@ -12,7 +34,10 @@
         </div>
         <p>${api.escapeHtml(adult.age || "Sin edad")} anios &middot; ${api.escapeHtml(adult.room || "Sin habitacion")}</p>
         <p>Familiar: ${api.escapeHtml(adult.family_caregiver_name || "Sin familiar asignado")}</p>
-        <p>Medicamentos activos: ${api.escapeHtml(meds)}</p>
+        <section class="adult-medication-sheet" aria-label="Ficha de medicamentos de ${api.escapeHtml(adult.full_name || "adulto mayor")}">
+          <h3>Medicamentos <span>${activeMedications.length}</span></h3>
+          ${medicationSheet}
+        </section>
         <a href="./routines.html?older_adult_id=${encodeURIComponent(String(adult.id ?? ""))}" class="professional-card-link">Ver rutina</a>
       </article>
     `

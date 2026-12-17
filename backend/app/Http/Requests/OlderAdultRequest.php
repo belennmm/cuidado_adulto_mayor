@@ -15,6 +15,7 @@ class OlderAdultRequest extends StrictFormRequest
     {
         return [
             'full_name' => ['required', 'string', 'max:255'], 'age' => ['nullable', 'integer', 'min:0', 'max:130'],
+            'address' => ['nullable', 'string', 'max:1000'],
             'birthdate' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today', 'after_or_equal:1800-01-01'], 'gender' => ['nullable', 'string', 'regex:/\A(?:femenino|masculino|otro)\z/iu'], 'room' => ['nullable', 'string', 'max:255'],
             'status' => ['nullable', 'string', 'regex:/\A(?:estable|atenci[oó]n|cr[ií]tico|en observaci[oó]n)\z/iu'], 'caregiver_family' => ['nullable', 'string', 'max:255'],
             'family_caregiver_id' => ['nullable', 'integer', 'min:1', Rule::exists('users', 'id')->where(fn ($q) => $q->where('role', 'familiar')->where('is_approved', true))],
